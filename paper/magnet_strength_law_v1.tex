@@ -1,0 +1,956 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem,graphicx,array}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Material Strength Enforces Exact 3D Field and Energy Ceilings on Self-Contained Magnets from Fusion Coils to Magnetar Crusts},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\ba}{\mathbf{a}}
+\newcommand{\bg}{\mathbf{g}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bD}{\mathbf{D}}
+\newcommand{\bT}{\mathbf{T}}
+\newcommand{\bM}{\mathbf{M}}
+\newcommand{\bsigma}{\boldsymbol{\sigma}}
+\newcommand{\btau}{\boldsymbol{\tau}}
+\newcommand{\bvarphi}{\boldsymbol{\varphi}}
+\newcommand{\erho}{\hat{\boldsymbol{\rho}}}
+\newcommand{\ephi}{\hat{\boldsymbol{\phi}}}
+\newcommand{\ez}{\hat{\mathbf{z}}}
+\newcommand{\er}{\hat{\mathbf{r}}}
+\newcommand{\etheta}{\hat{\boldsymbol{\theta}}}
+\newcommand{\Tr}{\operatorname{tr}}
+
+\title[Material Strength Enforces Exact 3D Magnet Ceilings]{Material Strength Enforces Exact 3D Field and Energy Ceilings on Self-Contained Magnets from Fusion Coils to Magnetar Crusts}
+\author{Dave Goel}
+\subjclass[2020]{Primary 78A30; Secondary 74F15, 76W05, 85A30}
+\keywords{magnetostatic virial theorem, deviatoric stress, Tresca yield criterion, high-field solenoids, tokamak magnets, magnetar crusts}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25639122}{December 25, 2026, 19:55 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/VVMRH.XWHQR}{mathpreprints.org/VVMRH.XWHQR}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+The classical magnetostatic virial theorem of Chandrasekhar, Fermi, Parker, and Levy constrains only global magnetic energy under tensile bounds; it is blind to hydrostatic stress under ductile shear yield (Tresca or von Mises) and places no universal ceiling on the magnetic field inside a clear bore. Directly from weak three-dimensional Cauchy--Maxwell equilibrium---assuming only bounded structural support, non-magnetic media ($\mathbf{M}=\mathbf{0}$), and finite magnetic energy $\mathbf{B}\in L^2(\mathbb{R}^3)$, with no linear-elasticity, isotropy, symmetry, or uniform-winding assumptions---we prove seven exact deviatoric and spatially weighted virial laws. First, for any finite-length poloidal magnet ($B_\phi=0$ outside a clear cylindrical bore $R_{\mathrm{in}}$), a divergence-free exterior radial weight eliminates hydrostatic stress, proves three-dimensional fringing ($+B_\rho^2\ge 0$) tightens the logarithmic Tresca/von Mises ceiling on axially integrated bore pressure, and yields a current-free bore central-field ceiling scaling with $L/R_{\mathrm{in}}$ and governed by the sharp universal Bessel constant $C_{\mathrm{cyl}} = 1.730638\ldots$ Second, a one-parameter radial--axial family couples tokamak inboard wedging and vertical bursting inside one yield budget, covers non-planar stellarators, and uncovers an exact zero-gap phase transition in the bulk-uniform long-solenoid limit at $\alpha_* = 1.874263\ldots$ ($\alpha_*^2-1=4\ln\alpha_*$), proving the classical one-dimensional ceiling $\sigma_Y^{\mathrm{Tresca}}\ln\alpha$ is strictly unattainable for $1<\alpha<\alpha_*$ and replaced by the sharp Lambert-$W$ law $\sigma_Y^{\mathrm{Tresca}}\ln r_c(\alpha)$ (up to $3/2$ tighter as $\alpha\to 1^+$). Third, a globally divergence-free test field resolves hydrostatic blindness under Tresca or von Mises alone via $|E_\perp - 2E_\parallel|\le \sigma_Y V_s$ ($E_{\mathrm{mag}}\le \tfrac{1}{2}\sigma_Y V_s$ purely axial; $\le \sigma_Y V_s$ purely toroidal/transverse). Fourth, for arbitrary non-axisymmetric three-dimensional windings ($B_\phi\neq 0$, including force-free helical coils) around a current-free spherical bore $B_R$, Rankine tension $\sigma_1\le\sigma_T$ implies a universal cubic high-field mass law $M_s \propto |\mathbf{B}(\mathbf{0})|^3$, while every surface-current shell on $\partial B_R$ obeys $|\mathbf{B}(\mathbf{0})|^2/(2\mu_0)\le 4\sigma_Y\ln(R_{\mathrm{out}}/R)$ under Tresca or von Mises. Fifth, we classify swirl-free axisymmetric weighted virial fields via $|2\partial_{\bar\zeta}w|\le v_\rho/\rho$ (proving $B_\phi=0$ structurally necessary), derive finite-strain spherical and small-strain cylindrical pulsed-magnet inertial ceilings, and prove magnetar crustal breaking laws for potential-stratified stars with spherical equipotential surfaces alongside stratification-free axisymmetric twist-torque and gravitational-quadrupole balances. Direct three-dimensional numerical suites and a primary-source audit of sixteen real systems spanning over twenty-one orders of magnitude in magnetic pressure confirm zero violations of the corresponding layered and asymptotic estimates across all fourteen terrestrial magnets, with record coils reaching $39\%\text{--}60\%$ in layered pressure ($62\%\text{--}78\%$ in field).\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/VVMRH.XWHQR}{mathpreprints.org/VVMRH.XWHQR} and \href{https://github.com/david44hello/paper_magnet_strength_law/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-25, 19:55 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25639122}{doi:10.5281/zenodo.25639122} (latest \href{https://doi.org/10.5281/zenodo.25639121}{25639121}) \textperiodcentered{} \href{https://github.com/david44hello/paper_magnet_strength_law/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+Strong magnetic fields sit at the mechanical frontier of modern physics and technology. Steady laboratory solenoids now reach $41.5\text{ T}$ (all-resistive) \cite{TothBole2018}, $45.0\text{ T}$ (hybrid) \cite{Miller2003}, and $45.5\text{ T}$ with high-temperature superconducting inserts \cite{Hahn2019}; multi-shot pulsed coils reach $100\text{ T}$ \cite{Sims2008,Nguyen2016}; destructive electromagnetic flux compression reaches $1200\text{ T}$ \cite{Nakamura2018}; compact tokamaks rely on $12\text{--}20\text{ T}$ toroidal coils \cite{Creely2020,Hartwig2024} because fusion power density scales as $B^4$; and magnetar crusts endure internal fields near $10^{15}\text{ G}$ before shattering in giant flares \cite{HorowitzKadau2009,KaspiBeloborodov2017}. At $50\text{ T}$ the magnetic pressure $B^2/(2\mu_0) \approx 995\text{ MPa}$ already matches the cryogenic yield strength of high-strength austenitic steel; at $100\text{ T}$ it reaches $3.98\text{ GPa}$, exceeding the tensile yield strength of every bulk structural alloy.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_solenoid_bessel.pdf}
+\caption{Left: Exact two-regime Tresca phase transition for self-supporting solenoids in the long-solenoid limit $L/R_{\mathrm{out}}\to\infty$ (Corollary~\ref{cor:tokamak-solenoid}(b)). In Regime~II ($1<\alpha<\alpha_* = 1.874263\ldots$), the classical 1D logarithmic ceiling $\ln\alpha$ (dashed) is strictly unattainable and replaced by the exact Lambert-$W$ law $\ln r_c(\alpha)$ (solid), matched within $95.2\%\text{--}98.7\%$ by direct $20\times 20$ staggered finite-volume elastoplastic LP collapse loads (circles); CERN CMS ($\alpha=1.102$) and ITER CS ($\alpha=1.519$) both sit inside Regime~II. Right: Strictly monotonic convergence of sharp-boxcar finite-length truncations of the smooth analytic current sheet at strictly separated radius $R_s=1.15\,R_{\mathrm{in}}$ to within $0.0005\%$ of the sharp universal Bessel constant $C_{\mathrm{cyl}} = 1.730638\ldots$ (Theorem~\ref{thm:solenoid}(b)), alongside uniform solenoids.}
+\label{fig:solenoid}
+\end{figure}
+
+In magnetostatics, the classical virial framework originated with Chandrasekhar and Fermi \cite{ChandrasekharFermi1953}, Parker's second-rank tensor virial equations \cite{Parker1954} ($\int_{\Omega_s}\bsigma\,dV - \bI\int_{\R^3}p\,dV = -\int_{\R^3}\bT_M\,dV$), and Levy \cite{Levy1962} (see also Slepian \cite{Slepian1951}, Eyssa and Boom \cite{EyssaBoom1981}, and Moon \cite{Moon1982,Moon1984}). While the traceless contraction $3\hat{\mathbf{n}}^T(\cdot)\hat{\mathbf{n}} - \Tr(\cdot)$ of Parker's tensor virial equation already yields the global deviatoric identity used in Theorem~\ref{thm:deviatoric} below, magnet-mechanics mass bounds in the tradition of Levy \cite{Levy1962} and Moon \cite{Moon1982,Moon1984} relied on the scalar trace:
+\begin{equation}
+  \int_{\Omega_s}\Tr(\bsigma)\,dV \;=\; \int_{\R^3}\frac{|\bB|^2}{2\mu_0}\,dV \;=\; E_{\mathrm{mag}}.
+  \label{eq:classical_virial}
+\end{equation}
+Equation~\eqref{eq:classical_virial} follows from testing static equilibrium $\nabla\cdot(\bsigma+\bT_M)=\mathbf{0}$ against the isotropic dilation $\bv(\bx)=\bx$. Under a maximum tensile stress (Rankine) bound $\sigma_{\max}\le\sigma_T$, it yields Levy's minimum structural mass bound $M_s \ge (\rho_s/\sigma_T)E_{\mathrm{mag}}$ for uniaxial tension and $M_s \ge (\rho_s/3\sigma_T)E_{\mathrm{mag}}$ for isotropic triaxial tension.
+
+Despite its foundational role, the scalar virial tradition leaves two major structural gaps:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \emph{Hydrostatic blindness under ductile yield criteria.} Real ductile conductors and reinforcements (copper alloys, stainless steels, Inconel, Hastelloy, NbTi, $\text{Nb}_3\text{Sn}$, REBCO substrates) yield in shear according to the Tresca ($\sigma_{\max}-\sigma_{\min}\le\sigma_Y^{\mathrm{Tresca}}$) or von Mises ($\sigma_{\mathrm{vM}}\le\sigma_Y^{\mathrm{vM}}$) criterion, neither of which bounds the trace $\Tr(\bsigma)$ because an arbitrary hydrostatic tension $p_0\bI$ leaves deviatoric stress unchanged. Thus \eqref{eq:classical_virial} gives \emph{no finite upper bound} under Tresca or von Mises yield alone; pairing the traceless contraction of Parker's tensor virial balance with ductile shear-yield criteria eliminates hydrostatic stress identically and yields universal anisotropy energy bounds (Theorem~\ref{thm:deviatoric}).
+  \item \emph{No clear-bore field ceiling and Moon's mass gap.} Equation~\eqref{eq:classical_virial} constrains only global energy $E_{\mathrm{mag}}$, not the field inside a clear experimental or plasma bore. In a landmark survey of over thirty superconducting magnets, Moon \cite{Moon1982} found empirically that real magnets require two to six times Levy's uniaxial mass bound and exhibit superlinear mass growth at high fields, without a general three-dimensional theorem explaining the gap. Meanwhile, the well-known thick-walled solenoid formula $B_0^2/(2\mu_0)\le\sigma_Y^{\mathrm{Tresca}}\ln(R_{\mathrm{out}}/R_{\mathrm{in}})$ \cite{Bitter1936,Hill1950,DewHughes1993,Herlach1999,Iwasa2009} was derived only for infinitely long axisymmetric cylinders ($\partial_z=0$), while tokamak inboard-leg stress limits have relied on constant-tension D-coil models \cite{FileMillsSheffield1971} and zero-dimensional heuristic scalings \cite{Freidberg2015}; it has been widely assumed that three-dimensional finite-length field bowing ($B_\rho\neq 0$), non-axisymmetric windings, composites, or pre-stress defeat any simple weighted-virial ceiling.
+\end{enumerate}
+
+\medskip
+\begin{table}[t!]
+\centering\small
+\caption{Summary of the seven exact three-dimensional deviatoric and weighted virial laws proved in Section~\ref{sec:theorems}. All static laws assume only bounded support $\Omega_s$, non-magnetic media ($\bM=\mathbf{0}$), finite energy $\bB\in L^2(\R^3)$, and weak equilibrium; no constitutive law, linear elasticity, or symmetry is assumed unless explicitly listed.}
+\label{tab:overview}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{3.8cm}@{}}
+\toprule
+\textbf{Result} & \textbf{Virtual field $\bv$} & \textbf{Exact ceiling / characterization} & \textbf{Primary scope \& impact} \\
+\midrule
+Thm~\ref{thm:solenoid} & $\min(1,R_{\mathrm{in}}^2/\rho^2)\,\erho\,\rho/R_{\mathrm{in}}^2$ & $\int_{-\infty}^{\infty}\langle p+B_z^2/(2\mu_0)\rangle_{\rho<R_{\mathrm{in}}}\,dz \le L\sigma_Y^{\mathrm{Tr}}\ln(R_{\mathrm{out}}/R_{\mathrm{in}})$; $B_z(\mathbf{0})^2/(2\mu_0)\le C_{\mathrm{cyl}}^{-1}(L/R_{\mathrm{in}})\sigma_Y^{\mathrm{Tr}}\ln(R_{\mathrm{out}}/R_{\mathrm{in}})$ ($C_{\mathrm{cyl}}\ge 1.7306$) & 3D finite-length poloidal ($B_\phi=0$); $+B_\rho^2$ fringing tightens bound; current-free bore (1b); plasma $p\ge 0$ free \\
+Thm~\ref{thm:unified} \& Cor~\ref{cor:tokamak-solenoid} & $(-\rho^{-1}-\lambda\rho)\erho+2\lambda z\ez$ ($\rho>R_0$) & Two-sided $\lambda\ge 0$ joint radial+axial Tresca/vM law; exact zero-gap long-solenoid ($L/R_{\mathrm{out}}\to\infty$, $\frac{1}{L R_{\mathrm{in}}^2}\int B_\rho^2/\mu_0\,dV\to 0$) phase transition at $\alpha_*\approx 1.8743$ ($\sigma_Y^{\mathrm{Tr}}\ln r_c(\alpha)$ for $1<\alpha<\alpha_*$) & Tokamaks, non-planar stellarators (Thm~\ref{thm:unified}), pure toroids (Cor~\ref{cor:tokamak-solenoid}a), finite/long solenoids \\
+Thm~\ref{thm:deviatoric} & $-\rho\erho+2z\ez$ & $|E_\perp - 2E_\parallel| \le \sigma_Y V_s$ ($\sigma_Y=\sigma_Y^{\mathrm{Tr}}$ or $\sigma_Y^{\mathrm{vM}}$) & Purely axial limit $E_{\mathrm{mag}}\le\tfrac{1}{2}\sigma_Y V_s$; purely toroidal/transverse $E_{\mathrm{mag}}\le\sigma_Y V_s$ \\
+Thm~\ref{thm:spherical} & $\min(1,R/r)\,\bx/R$ and $r^{-2}\er$ & $M_s\ge \rho_s V_{\mathrm{bore}}[(1+|\bB(\mathbf{0})|^2/(6\mu_0\sigma_T))^{3/2}-1]$ (Rankine $\sigma_T$); $|\bB(\mathbf{0})|^2/(2\mu_0)\le 4\sigma_Y\ln(R_{\mathrm{out}}/R)$ (Tresca/vM) & Arbitrary 3D fields ($B_\phi\neq 0$, force-free coils); current-free $B_R$; surface-current shell $\partial B_R$ (4b) \\
+Thm~\ref{thm:conformal} & Swirl-free $w=v_\rho+iv_z$ & $-\bT_M:\bD(\bv)\ge 0$ (poloidal) $\iff v_\rho\ge 0,\;|2\partial_{\bar\zeta}w|\le v_\rho/\rho$; full 3D adds $\nabla\cdot\bv\ge 2v_\rho/\rho$ & Classification \& rigidity ($B_\phi=0$ necessary for swirl-free axisymmetric $v_\rho>0, \nabla\cdot\bv=0$) \\
+Thm~\ref{thm:pulsed} & Finite-strain $\er$; small-strain $\erho/\rho$ & Finite-strain spherical ($a_r\le\ddot r$) \& small-strain cylindrical ($\tau_{\mathrm{inertia}}$) MQS pulsed ceilings & LANL 100 T multi-shot \& inertial pulsed regimes \\
+Thm~\ref{thm:magnetar} & $\bv_{\mathrm{dev}}$, $\omega(r)r\sin\theta\,\ephi$ & Potential-stratified ($\rho_m=\bar\rho(\Phi)$, spherical $\partial B_{R_*}$) $|E_\perp-2E_\parallel|\le\sqrt{3}\tau_{\max}V_{\mathrm{crust}}$; general axisymmetric $\Phi$: $|\int_{S^2(r)}(B_r B_\phi/\mu_0)\sin\theta\,d\Omega|\le \pi^2\tau_{\max}$ & Magnetar crusts (SGR 1806-20); exact grav.\ quadrupole term (7c) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\noindent\textbf{Overview of our results.} We address both gaps across distinct three-dimensional field classes and yield criteria by replacing the isotropic dilation $\bv=\bx$ with spatially weighted Lipschitz virtual velocity fields $\bv(\bx)$ in the weak Cauchy--Maxwell equilibrium equation $\nabla\cdot(\bsigma - p\bI + \bT_M)=\mathbf{0}$. For poloidal magnets ($B_\phi=0$ outside a clear cylindrical bore), tokamaks, surface-current spherical shells, and global energy anisotropy, choosing $\bv$ divergence-free on the structural domain $\Omega_s$ cancels hydrostatic stress identically and yields constitutive-free Tresca and von Mises ceilings across arbitrary three-dimensional geometries, discrete coils, cooling gaps, graded windings, composites, pre-stress, and plastic yielding; for arbitrary three-dimensional windings with $B_\phi\neq 0$ around a current-free spherical bore, a non-divergence-free weighted field ($\nabla\cdot\bv = 2/r$ outside the bore) yields a universal Rankine tensile bound, while Theorem~\ref{thm:conformal} proves why $B_\phi=0$ is structurally necessary for divergence-free swirl-free axisymmetric test fields. A radial Cutoff Lemma (Lemma~\ref{lem:cutoff}) shows that finite magnetic energy $\bB\in L^2(\R^3)$ alone suffices to kill the boundary flux at infinity, removing dipole-decay hypotheses; the proofs rely only on classical integration by parts for Lipschitz fields \cite{EvansGariepy2015}, Lommel Bessel identities \cite{Watson1944}, and symmetric decreasing rearrangement \cite{LiebLoss2001}. Table~\ref{tab:overview} summarizes our seven exact theorems (proved in Sections~\ref{sec:framework}--\ref{sec:theorems}), and Figure~\ref{fig:solenoid} previews the sharp long-solenoid phase transition and universal Bessel central-field floor.
+
+\section{Mathematical Framework and Standing Hypotheses}
+\label{sec:framework}
+
+Throughout this paper, $\mu_0 > 0$ denotes the vacuum magnetic permeability, and we work in $\mathbb{R}^3$ with cylindrical coordinates $(\rho,\phi,z)$ ($\rho = \sqrt{x^2+y^2}$) and spherical coordinates $(r,\theta,\phi)$ ($r = \sqrt{x^2+y^2+z^2}$). For any symmetric $3\times 3$ tensors $\mathbf{A},\mathbf{B} \in \mathrm{Sym}_3$, we write $\mathbf{A}:\mathbf{B} := \sum_{i,j=1}^3 A_{ij} B_{ij}$ and $\|\mathbf{A}\|_F := \sqrt{\mathbf{A}:\mathbf{A}}$. For a vector field $\mathbf{v} \in W^{1,\infty}_{\mathrm{loc}}(\mathbb{R}^3;\mathbb{R}^3)$, $\mathbf{D}(\mathbf{v}) := \frac{1}{2}(\nabla\mathbf{v} + (\nabla\mathbf{v})^T)$ denotes its symmetric gradient.
+
+Unless explicitly broadened (magnetoquasistatic dynamics in Theorem~\ref{thm:pulsed}; self-gravitating stars in Theorem~\ref{thm:magnetar}), our static theorems rely on four constitutive-free hypotheses:
+
+\begin{itemize}
+  \item[\textbf{(H1)}] \textbf{Structural support.} The mechanical support structure (windings, reinforcement, casing, composites, and cryostat walls) occupies a bounded measurable set $\Omega_s \subset \mathbb{R}^3$ of finite volume $V_s = |\Omega_s| \ge 0$ and mass $M_s = \int_{\Omega_s}\rho_m\,dV$. The Cauchy mechanical stress tensor $\boldsymbol{\sigma} \in L^1(\mathbb{R}^3;\mathrm{Sym}_3)$ (positive in tension) satisfies $\boldsymbol{\sigma} = \mathbf{0}$ almost everywhere on $\mathbb{R}^3\setminus\Omega_s$, automatically encoding traction-free outer and clear-bore boundaries without smoothness assumptions on $\partial\Omega_s$.
+  \item[\textbf{(H2)}] \textbf{Non-magnetic finite-energy field.} The magnetic field $\mathbf{B} \in L^2(\mathbb{R}^3;\mathbb{R}^3)$ is divergence-free ($\nabla\cdot\mathbf{B} = 0$ in $\mathcal{D}'(\mathbb{R}^3)$) with finite stored energy $E_{\mathrm{mag}} := \int_{\mathbb{R}^3}\frac{|\mathbf{B}|^2}{2\mu_0}\,dV < \infty$ and vacuum Maxwell stress tensor
+  \begin{equation}
+  \label{eq:maxwell-tensor}
+    \mathbf{T}_M := \frac{1}{\mu_0}\!\left(\mathbf{B}\otimes\mathbf{B} - \frac{1}{2}|\mathbf{B}|^2\mathbf{I}\right) \in L^1(\mathbb{R}^3;\mathrm{Sym}_3).
+  \end{equation}
+  (Non-magnetic conductors and structural alloys satisfy $\mathbf{M}=\mathbf{0}$; Remark~\ref{rem:ferro} estimates the bounded correction for ferromagnetic inserts.)
+  \item[\textbf{(H3)}] \textbf{Weak static equilibrium (zero external forces).} Together with an optional confined isotropic plasma pressure $p \in L^1(\mathbb{R}^3)$ with $p \ge 0$ a.e., the total momentum-flux tensor $\mathbf{S} := \boldsymbol{\sigma} - p\mathbf{I} + \mathbf{T}_M \in L^1(\mathbb{R}^3;\mathrm{Sym}_3)$ satisfies $\nabla\cdot\mathbf{S} = \mathbf{0}$ in $\mathcal{D}'(\mathbb{R}^3)$:
+  \begin{equation}
+  \label{eq:weak-eq}
+    \int_{\mathbb{R}^3} \bigl(\boldsymbol{\sigma} - p\mathbf{I} + \mathbf{T}_M\bigr) : \mathbf{D}(\boldsymbol{\varphi})\,dV = 0 \qquad \forall\,\boldsymbol{\varphi} \in C_c^\infty(\mathbb{R}^3;\mathbb{R}^3).
+  \end{equation}
+  \item[\textbf{(H4)}] \textbf{Pointwise yield and strength criteria.} Let $\sigma_1(\mathbf{x}) \ge \sigma_2(\mathbf{x}) \ge \sigma_3(\mathbf{x})$ be the principal stresses (eigenvalues) of $\boldsymbol{\sigma}(\mathbf{x})$ and $\boldsymbol{\sigma}_{\mathrm{dev}} := \boldsymbol{\sigma} - \frac{1}{3}(\operatorname{tr}\boldsymbol{\sigma})\mathbf{I}$ its deviatoric part. At a.e.\ $\mathbf{x}\in\Omega_s$, we consider non-negative measurable strength bounds:
+  \begin{align}
+    \text{Tresca:}\quad & \sigma_1(\mathbf{x}) - \sigma_3(\mathbf{x}) \le \sigma_Y^{\mathrm{Tresca}}(\mathbf{x}), \label{eq:tresca}\\
+    \text{von Mises:}\quad & \sigma_{\mathrm{vM}}(\mathbf{x}) := \sqrt{\frac{3}{2}\,\|\boldsymbol{\sigma}_{\mathrm{dev}}(\mathbf{x})\|_F^2} \le \sigma_Y^{\mathrm{vM}}(\mathbf{x}), \label{eq:vonmises}\\
+    \text{Rankine (maximum tension):}\quad & \sigma_1(\mathbf{x}) \le \sigma_T(\mathbf{x}). \label{eq:rankine}
+  \end{align}
+  Note that \eqref{eq:rankine} places no limit on compressive stress, whereas \eqref{eq:tresca} and \eqref{eq:vonmises} are invariant under arbitrary hydrostatic stress $\boldsymbol{\sigma} \mapsto \boldsymbol{\sigma} + c\mathbf{I}$.
+\end{itemize}
+
+\begin{lemma}[Lipschitz extension and linear-growth cutoff]
+\label{lem:cutoff}
+Assume \textup{(H1)--(H3)}. Let $\mathbf{v} \in W^{1,\infty}_{\mathrm{loc}}(\mathbb{R}^3;\mathbb{R}^3)$ satisfy $|\mathbf{v}(\mathbf{x})| \le C(1+|\mathbf{x}|)$ and $\|\nabla\mathbf{v}(\mathbf{x})\|_F \le C$ for a.e.\ $|\mathbf{x}| \ge R_1$ (for constants $C, R_1 > 0$). Then
+\begin{equation}
+\label{eq:weighted-virial-master}
+  -\int_{\mathbb{R}^3} \mathbf{T}_M : \mathbf{D}(\mathbf{v})\,dV + \int_{\mathbb{R}^3} p\,(\nabla\cdot\mathbf{v})\,dV = \int_{\Omega_s} \boldsymbol{\sigma} : \mathbf{D}(\mathbf{v})\,dV.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1 (Extension to compactly supported Lipschitz fields).} Let $\boldsymbol{\varphi} \in W^{1,\infty}_c(\mathbb{R}^3;\mathbb{R}^3)$ and let $\eta_\varepsilon \in C_c^\infty(B_\varepsilon)$ be a standard radial mollifier. Then $\boldsymbol{\varphi}_\varepsilon := \eta_\varepsilon * \boldsymbol{\varphi} \in C_c^\infty(\mathbb{R}^3;\mathbb{R}^3)$ satisfies $\mathbf{D}(\boldsymbol{\varphi}_\varepsilon) = \eta_\varepsilon * \mathbf{D}(\boldsymbol{\varphi}) \to \mathbf{D}(\boldsymbol{\varphi})$ a.e.\ as $\varepsilon \to 0^+$ (by Rademacher's theorem and Lebesgue differentiation) with uniform bound $\|\mathbf{D}(\boldsymbol{\varphi}_\varepsilon)\|_F \le \|\mathbf{D}(\boldsymbol{\varphi})\|_{L^\infty}$. Because $\mathbf{S} \in L^1(\mathbb{R}^3;\mathrm{Sym}_3)$, dominated convergence passes $\varepsilon\to 0^+$ in \eqref{eq:weak-eq} to give $\int_{\mathbb{R}^3}\mathbf{S}:\mathbf{D}(\boldsymbol{\varphi})\,dV = 0$.
+
+\emph{Step 2 (Operator norm of $\mathbf{T}_M$).} Whenever $\mathbf{B}(\mathbf{x}) \neq \mathbf{0}$, choosing an orthonormal frame with $\mathbf{e}_1 = \mathbf{B}/|\mathbf{B}|$ gives $\mathbf{T}_M = \frac{|\mathbf{B}|^2}{2\mu_0}\operatorname{diag}(1,-1,-1)$, so $\|\mathbf{T}_M\|_{\mathrm{op}} = \frac{|\mathbf{B}|^2}{2\mu_0}$ (and $0$ if $\mathbf{B}=\mathbf{0}$). Hence for all $\mathbf{a},\mathbf{b}\in\mathbb{R}^3$,
+$|\mathbf{T}_M : (\mathbf{a}\otimes\mathbf{b})| = |\mathbf{b}\cdot(\mathbf{T}_M\mathbf{a})| \le \frac{|\mathbf{B}|^2}{2\mu_0}|\mathbf{a}||\mathbf{b}|$.
+
+\emph{Step 3 (Smooth radial cutoff).} Fix $\chi \in C_c^\infty([0,\infty))$ with $0\le\chi\le 1$, $\chi(s)=1$ for $s\le 1$, $\chi(s)=0$ for $s\ge 2$, and $|\chi'(s)|\le 2$. Since $\Omega_s$ is bounded, choose $R > \max(1, R_1, \sup_{\mathbf{x}\in\Omega_s}|\mathbf{x}|)$ and set $\chi_R(\mathbf{x}) := \chi(|\mathbf{x}|/R)$ and $\boldsymbol{\varphi}_R := \chi_R\mathbf{v} \in W^{1,\infty}_c(\mathbb{R}^3;\mathbb{R}^3)$.
+
+\emph{Step 4 (Product rule and support).} Almost everywhere on $\mathbb{R}^3$, $\mathbf{D}(\boldsymbol{\varphi}_R) = \chi_R\mathbf{D}(\mathbf{v}) + \frac{1}{2}(\mathbf{v}\otimes\nabla\chi_R + \nabla\chi_R\otimes\mathbf{v})$. By symmetry of $\mathbf{S}$, $\mathbf{S}:\mathbf{D}(\boldsymbol{\varphi}_R) = \chi_R\,\mathbf{S}:\mathbf{D}(\mathbf{v}) + \mathbf{S}:(\mathbf{v}\otimes\nabla\chi_R)$. The gradient $\nabla\chi_R$ is supported in the annulus $A_R := \{R \le |\mathbf{x}| \le 2R\}$, which is disjoint from $\Omega_s$, so $\chi_R \equiv 1$ on $\Omega_s$ and $\boldsymbol{\sigma} = \mathbf{0}$ a.e.\ on $A_R$.
+
+\emph{Step 5 (Vanishing boundary error as $R\to\infty$).} On $A_R$, $|\mathbf{v}(\mathbf{x})||\nabla\chi_R(\mathbf{x})| \le C(1+2R)\cdot\frac{2}{R} \le 6C$. Using Step~2 and $|p(\mathbf{v}\cdot\nabla\chi_R)| \le 6C|p|$,
+\[
+  \left|\int_{\mathbb{R}^3}\mathbf{S}:(\mathbf{v}\otimes\nabla\chi_R)\,dV\right| \le 6C\int_{|\mathbf{x}|\ge R}\!\left(|p| + \frac{|\mathbf{B}|^2}{2\mu_0}\right)dV \xrightarrow{R\to\infty} 0,
+\]
+because $p\in L^1(\mathbb{R}^3)$ and $\mathbf{B}\in L^2(\mathbb{R}^3)$.
+
+\emph{Step 6 (Passage to the limit).} Since $\mathbf{v}\in W^{1,\infty}_{\mathrm{loc}}$ and $\|\nabla\mathbf{v}\|_F \le C$ outside $B_{R_1}$, we have $\mathbf{D}(\mathbf{v})\in L^\infty(\mathbb{R}^3;\mathrm{Sym}_3)$. Thus $|\chi_R(\mathbf{T}_M-p\mathbf{I}):\mathbf{D}(\mathbf{v})| \le \|\mathbf{D}(\mathbf{v})\|_{L^\infty}(\|\mathbf{T}_M\|_F + \sqrt{3}|p|) \in L^1(\mathbb{R}^3)$. Dominated convergence in Step~1 gives \eqref{eq:weighted-virial-master}.
+\end{proof}
+
+Note that Lemma~\ref{lem:cutoff} requires \emph{no} asymptotic $O(r^{-3})$ dipole decay rate beyond finite energy $\mathbf{B}\in L^2(\mathbb{R}^3)$.
+
+\section{Main Theorems and Numbered Proofs}
+\label{sec:theorems}
+
+\begin{theorem}[3D clear-bore cylindrical Tresca/von Mises logarithmic law and Bessel central-field ceiling]
+\label{thm:solenoid}
+Assume \textup{(H1)--(H4)}, and suppose the clear cylindrical bore $\mathcal{C}_{R_{\mathrm{in}}} := \{\rho < R_{\mathrm{in}}\}$ ($R_{\mathrm{in}} > 0$) is free of structural support ($\Omega_s \subset \{\rho \ge R_{\mathrm{in}}\}$).
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Exact 3D weighted-virial identity and logarithmic ceilings.} Writing $\langle f \rangle_{\rho<R_{\mathrm{in}}} := \frac{1}{\pi R_{\mathrm{in}}^2}\int_{\rho<R_{\mathrm{in}}} f\,dA$,
+  \begin{equation}
+  \label{eq:thm1-id}
+    \int_{-\infty}^{\infty}\!\left[\left\langle p + \frac{B_z^2}{2\mu_0}\right\rangle_{\rho<R_{\mathrm{in}}} + \frac{1}{\pi}\int_{\rho>R_{\mathrm{in}}}\frac{B_\rho^2 - B_\phi^2}{2\mu_0\rho^2}\,dA\right]dz = \frac{1}{2\pi}\int_{\Omega_s}\frac{\sigma_{\phi\phi}-\sigma_{\rho\rho}}{\rho^2}\,dV.
+  \end{equation}
+  In particular, for any 3D finite-length poloidal magnet ($B_\phi = 0$ a.e.\ on $\{\rho > R_{\mathrm{in}}\}$) with $p \ge 0$, fringing $B_\rho^2 \ge 0$ tightens the bound (strictly whenever $B_\rho \not\equiv 0$ on $\{\rho > R_{\mathrm{in}}\}$):
+  \begin{equation}
+  \label{eq:thm1-hetero}
+    \int_{-\infty}^{\infty}\!\left\langle p + \frac{B_z^2}{2\mu_0}\right\rangle_{\rho<R_{\mathrm{in}}}\!dz \le \frac{1}{2\pi}\int_{\Omega_s}\frac{\sigma_Y^{\mathrm{Tresca}}(\mathbf{x})}{\rho^2}\,dV \qquad \left(\text{resp.\ } \frac{1}{2\pi}\int_{\Omega_s}\frac{2}{\sqrt{3}}\frac{\sigma_Y^{\mathrm{vM}}(\mathbf{x})}{\rho^2}\,dV\right).
+  \end{equation}
+  If moreover $\Omega_s \subset \{R_{\mathrm{in}}\le\rho\le R_{\mathrm{out}},\;|z|\le L/2\}$ ($L > 0$) with uniform yield ceilings $\sigma_Y^{\mathrm{Tresca}}, \sigma_Y^{\mathrm{vM}}$, then
+  \begin{equation}
+  \label{eq:thm1-log}
+    \frac{1}{L}\int_{-\infty}^{\infty}\!\left\langle p + \frac{B_z^2}{2\mu_0}\right\rangle_{\rho<R_{\mathrm{in}}}\!dz \le \sigma_Y^{\mathrm{Tresca}}\ln\!\left(\frac{R_{\mathrm{out}}}{R_{\mathrm{in}}}\right) \qquad \left(\text{resp.\ } \frac{2}{\sqrt{3}}\sigma_Y^{\mathrm{vM}}\ln\!\left(\frac{R_{\mathrm{out}}}{R_{\mathrm{in}}}\right)\right).
+  \end{equation}
+  \item[\textup{(b)}] \textbf{Bessel central-field inequality and pointwise peak ceiling.} If $\mathcal{C}_{R_{\mathrm{in}}}$ is current-free ($\nabla\cdot\mathbf{B}=0$ and $\nabla\times\mathbf{B}=\mathbf{0}$ in $\mathcal{D}'(\mathcal{C}_{R_{\mathrm{in}}})$) with $B_z \in L^2(\mathcal{C}_{R_{\mathrm{in}}})$, then even for non-axisymmetric fields,
+  \begin{equation}
+  \label{eq:bessel-ineq}
+    \int_{-\infty}^{\infty}\!\left\langle B_z^2 \right\rangle_{\rho<R_{\mathrm{in}}}\!dz \ge C_{\mathrm{cyl}}\,R_{\mathrm{in}}\,B_z(0,0,0)^2,
+  \end{equation}
+  with sharp universal constant
+  \begin{equation}
+  \label{eq:ccyl}
+    C_{\mathrm{cyl}} := \left(\frac{1}{\pi}\int_0^\infty \frac{dx}{I_0(x)^2 - I_1(x)^2}\right)^{-1} = 1.7306380991928\ldots \ge 1.7306, \qquad \frac{1}{C_{\mathrm{cyl}}} \le 0.5779.
+  \end{equation}
+  Equality in \eqref{eq:bessel-ineq} is attained by a real-analytic ($C^\infty$), finite-energy, finite-current azimuthal surface current sheet of unbounded axial extent ($z\in\mathbb{R}$) at any radius $R_s \in [R_{\mathrm{in}}, 2R_{\mathrm{in}})$, and is approached arbitrarily closely by smooth compactly supported coils of finite length. Combining \eqref{eq:thm1-log} and \eqref{eq:bessel-ineq} for a finite-length poloidal magnet ($B_\phi=0$ a.e.\ on $\{\rho>R_{\mathrm{in}}\}$, $p\ge 0$, $\Omega_s\subset\{R_{\mathrm{in}}\le\rho\le R_{\mathrm{out}},\;|z|\le L/2\}$ with $L>0$ and uniform yield strength) yields the pointwise central-field ceiling
+  \begin{equation}
+  \label{eq:thm1-pointwise}
+    \frac{B_z(0,0,0)^2}{2\mu_0} \le \frac{1}{C_{\mathrm{cyl}}}\frac{L}{R_{\mathrm{in}}}\,\sigma_Y^{\mathrm{Tresca}}\ln\!\left(\frac{R_{\mathrm{out}}}{R_{\mathrm{in}}}\right) \qquad \left(\text{resp.\ } \frac{2}{\sqrt{3}\,C_{\mathrm{cyl}}}\frac{L}{R_{\mathrm{in}}}\,\sigma_Y^{\mathrm{vM}}\ln\!\left(\frac{R_{\mathrm{out}}}{R_{\mathrm{in}}}\right)\right).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).}
+\emph{Step 1 (Test field and regularity).} Define $\mathbf{v}_{\mathrm{cyl}}(\mathbf{x}) := \frac{\rho}{R_{\mathrm{in}}^2}\hat{\boldsymbol{\rho}} = \frac{1}{R_{\mathrm{in}}^2}(x,y,0)$ for $\rho \le R_{\mathrm{in}}$ and $\mathbf{v}_{\mathrm{cyl}}(\mathbf{x}) := \frac{1}{\rho}\hat{\boldsymbol{\rho}} = \frac{1}{x^2+y^2}(x,y,0)$ for $\rho > R_{\mathrm{in}}$. Both limits coincide on $\{\rho = R_{\mathrm{in}}\}$, $|\mathbf{v}_{\mathrm{cyl}}| \le 1/R_{\mathrm{in}}$, and $\|\nabla\mathbf{v}_{\mathrm{cyl}}\|_F \le \sqrt{2}/R_{\mathrm{in}}^2$ globally on $\mathbb{R}^3$. Hence $\mathbf{v}_{\mathrm{cyl}} \in W^{1,\infty}(\mathbb{R}^3;\mathbb{R}^3)$ satisfies Lemma~\ref{lem:cutoff}.
+
+\emph{Step 2 (Symmetric gradient and hydrostatic cancellation).} In the cylindrical basis $(\hat{\boldsymbol{\rho}},\hat{\boldsymbol{\phi}},\hat{\mathbf{z}})$: on $\{\rho < R_{\mathrm{in}}\}$, $\mathbf{D}(\mathbf{v}_{\mathrm{cyl}}) = \operatorname{diag}(R_{\mathrm{in}}^{-2}, R_{\mathrm{in}}^{-2}, 0)$ with $\nabla\cdot\mathbf{v}_{\mathrm{cyl}} = 2/R_{\mathrm{in}}^2$; on $\{\rho > R_{\mathrm{in}}\}$, $\mathbf{D}(\mathbf{v}_{\mathrm{cyl}}) = \operatorname{diag}(-\rho^{-2}, +\rho^{-2}, 0)$ with $\nabla\cdot\mathbf{v}_{\mathrm{cyl}} = 0$ identically (canceling hydrostatic stress and exterior pressure $p$).
+
+\emph{Step 3 (Maxwell and stress contractions).} From \eqref{eq:maxwell-tensor}, $T_{\rho\rho} = \frac{1}{2\mu_0}(B_\rho^2 - B_\phi^2 - B_z^2)$ and $T_{\phi\phi} = \frac{1}{2\mu_0}(B_\phi^2 - B_\rho^2 - B_z^2)$. Thus $-\mathbf{T}_M:\mathbf{D}(\mathbf{v}_{\mathrm{cyl}}) = -(T_{\rho\rho}+T_{\phi\phi})/R_{\mathrm{in}}^2 = B_z^2/(\mu_0 R_{\mathrm{in}}^2)$ on $\{\rho < R_{\mathrm{in}}\}$, and $-\mathbf{T}_M:\mathbf{D}(\mathbf{v}_{\mathrm{cyl}}) = (T_{\rho\rho}-T_{\phi\phi})/\rho^2 = (B_\rho^2 - B_\phi^2)/(\mu_0\rho^2)$ on $\{\rho > R_{\mathrm{in}}\}$. Because $\Omega_s \subset \{\rho \ge R_{\mathrm{in}}\}$ and $\{\rho = R_{\mathrm{in}}\}$ has measure zero, $\boldsymbol{\sigma}:\mathbf{D}(\mathbf{v}_{\mathrm{cyl}}) = (\sigma_{\phi\phi}-\sigma_{\rho\rho})/\rho^2$ a.e.\ on $\Omega_s$. Substituting into \eqref{eq:weighted-virial-master} and dividing by $2\pi$ proves \eqref{eq:thm1-id}.
+
+\emph{Step 4 (Pointwise Tresca and von Mises bounds).} By the spectral theorem for $\boldsymbol{\sigma}\in\mathrm{Sym}_3$, $\sigma_3 \le \sigma_{\rho\rho},\sigma_{\phi\phi} \le \sigma_1$, giving $\sigma_{\phi\phi}-\sigma_{\rho\rho} \le \sigma_1-\sigma_3 \le \sigma_Y^{\mathrm{Tresca}}(\mathbf{x})$. Setting $a := \sigma_{\phi\phi}-\sigma_{\rho\rho}$ and $b := \sigma_{zz}-\frac{1}{2}(\sigma_{\rho\rho}+\sigma_{\phi\phi})$, direct expansion of \eqref{eq:vonmises} gives
+\[
+  \sigma_{\mathrm{vM}}^2 = \frac{3}{4}a^2 + b^2 + 3\bigl(\sigma_{\rho\phi}^2 + \sigma_{\phi z}^2 + \sigma_{z\rho}^2\bigr) \ge \frac{3}{4}a^2 \implies |a| \le \frac{2}{\sqrt{3}}\sigma_Y^{\mathrm{vM}}(\mathbf{x}).
+\]
+When $B_\phi = 0$ a.e.\ on $\{\rho > R_{\mathrm{in}}\}$, dropping the non-negative fringing term $\frac{1}{\pi}\int_{\rho>R_{\mathrm{in}}}\frac{B_\rho^2}{2\mu_0\rho^2}\,dA \ge 0$ yields \eqref{eq:thm1-hetero}. Integrating $\frac{1}{2\pi\rho^2}$ over $\{R_{\mathrm{in}}\le\rho\le R_{\mathrm{out}},\;|z|\le L/2\}$ gives $\frac{1}{2\pi}\int_{-L/2}^{L/2}dz\int_0^{2\pi}d\phi\int_{R_{\mathrm{in}}}^{R_{\mathrm{out}}}\frac{\rho\,d\rho}{\rho^2} = L\ln(R_{\mathrm{out}}/R_{\mathrm{in}})$, yielding \eqref{eq:thm1-log}.
+
+\textbf{Part (b).}
+\emph{Step 5 (Harmonicity and azimuthal averaging).} In $\mathcal{C}_{R_{\mathrm{in}}}$, $\nabla\cdot\mathbf{B}=0$ and $\nabla\times\mathbf{B}=\mathbf{0}$ imply $\Delta B_z = 0$ in $\mathcal{D}'(\mathcal{C}_{R_{\mathrm{in}}})$, so $B_z\in C^\infty(\mathcal{C}_{R_{\mathrm{in}}})$ by Weyl's lemma. Its azimuthal average $\bar{B}_z(\rho,z) := \frac{1}{2\pi}\int_0^{2\pi} B_z(\rho,\phi,z)\,d\phi$ is smooth, axisymmetric, and harmonic on $\mathcal{C}_{R_{\mathrm{in}}}$ (since $\Delta$ commutes with rotations about the $z$-axis), with $\bar{B}_z(0,0)=B_z(0,0,0)$. By Jensen's inequality in $\phi$,
+\[
+  \mathcal{I} := \int_{-\infty}^\infty\!\left\langle B_z^2\right\rangle_{\rho<R_{\mathrm{in}}}\!dz \ge \int_{-\infty}^\infty\!\left(\frac{2}{R_{\mathrm{in}}^2}\int_0^{R_{\mathrm{in}}} \bar{B}_z(\rho,z)^2\,\rho\,d\rho\right)dz =: \bar{\mathcal{I}}.
+\]
+
+\emph{Step 6 (Axial Fourier transform and elimination of $K_0$).} By Fubini's theorem, $z\mapsto \bar{B}_z(\rho,z)\in L^2(\mathbb{R})$ for a.e.\ $\rho\in(0,R_{\mathrm{in}})$, with Plancherel Fourier transform $\widehat{\bar{B}}_z(\rho,k)\in L^2(\mathbb{R}_k)$. Testing $\Delta\bar{B}_z = 0$ on the full unpunctured disk $D_{R_{\mathrm{in}}} = \{\rho < R_{\mathrm{in}}\}$ against $\psi(\rho)\phi(z)$ for radial $\psi\in C_c^\infty(D_{R_{\mathrm{in}}})$ and $\phi\in\mathcal{S}(\mathbb{R})$, Plancherel in $z$ yields $\int_{D_{R_{\mathrm{in}}}}\widehat{\bar{B}}_z(\rho,k)(\Delta_{2D}\psi - k^2\psi)\,dA = 0$ for a.e.\ $k\in\mathbb{R}$. The radial solutions of $(\Delta_{2D}-k^2)u=0$ on $D_{R_{\mathrm{in}}}\setminus\{0\}$ are $a(k)I_0(|k|\rho) + b(k)K_0(|k|\rho)$; since $(\Delta_{2D}-k^2)K_0(|k|\rho) = -2\pi\delta_0$ on $D_{R_{\mathrm{in}}}$, choosing $\psi(0)\neq 0$ forces $b(k)=0$ a.e., so $\widehat{\bar{B}}_z(\rho,k) = a(k)I_0(|k|\rho)$ a.e.
+
+\emph{Step 7 (Exact Lommel integral).} Using $I_0'(t)=I_1(t)$ and $I_1'(t)=I_0(t)-t^{-1}I_1(t)$,
+\[
+  \frac{d}{dt}\!\left[\frac{t^2}{2}\bigl(I_0(t)^2 - I_1(t)^2\bigr)\right] = t\bigl(I_0^2 - I_1^2\bigr) + t^2\!\left(I_0 I_1 - I_1\bigl(I_0 - t^{-1}I_1\bigr)\right) = t\,I_0(t)^2.
+\]
+Setting $W(x) := I_0(x)^2 - I_1(x)^2$, substituting $t=|k|\rho$ and $x=|k|R_{\mathrm{in}}$ gives $\frac{2}{R_{\mathrm{in}}^2}\int_0^{R_{\mathrm{in}}} I_0(|k|\rho)^2\,\rho\,d\rho = \frac{2}{x^2}\int_0^x t\,I_0(t)^2\,dt = W(|k|R_{\mathrm{in}}) \ge 1$ (since $I_0(t)\ge 1$).
+
+\emph{Step 8 (Plancherel, Cauchy--Schwarz, and inversion).} By Tonelli and Plancherel in $z$, $\bar{\mathcal{I}} = \frac{1}{2\pi}\int_{-\infty}^\infty |a(k)|^2 W(|k|R_{\mathrm{in}})\,dk < \infty$. Since $I_0(x)=\frac{e^x}{\sqrt{2\pi x}}(1+\frac{1}{8x}+O(x^{-2}))$ and $I_1(x)=\frac{e^x}{\sqrt{2\pi x}}(1-\frac{3}{8x}+O(x^{-2}))$, we have $W(x) \sim \frac{e^{2x}}{2\pi x^2}$ as $x\to\infty$, so $1/W \in L^1([0,\infty))$. By Cauchy--Schwarz, $a\in L^1(\mathbb{R})$ and
+\[
+  \left|\frac{1}{2\pi}\int_{-\infty}^\infty a(k)\,dk\right|^2 \le \bar{\mathcal{I}}\cdot\frac{1}{2\pi}\int_{-\infty}^\infty\frac{dk}{W(|k|R_{\mathrm{in}})} = \bar{\mathcal{I}}\cdot\frac{1}{\pi R_{\mathrm{in}}}\int_0^\infty\frac{dx}{W(x)} = \frac{\bar{\mathcal{I}}}{C_{\mathrm{cyl}} R_{\mathrm{in}}}.
+\]
+For every $0\le\rho<R_{\mathrm{in}}$ (including $\rho=0$), since $I_0(t)\le e^t$ and $\sqrt{W(x)}\sim e^x/(\sqrt{2\pi}\,x)$, we have the uniform bound $I_0(|k|\rho)/\sqrt{W(|k|R_{\mathrm{in}})} = O(|k|R_{\mathrm{in}}\,e^{-|k|(R_{\mathrm{in}}-\rho)}) \in L^2(\mathbb{R}_k)$, so $a(k)I_0(|k|\rho)\in L^1(\mathbb{R}_k)$. Fourier inversion and continuity of $\bar{B}_z$ give $\bar{B}_z(\rho,z) = \frac{1}{2\pi}\int_{-\infty}^\infty a(k)I_0(|k|\rho)e^{ikz}\,dk$, and evaluating at $\rho=0, z=0$ proves \eqref{eq:bessel-ineq}. Combining \eqref{eq:bessel-ineq} with \eqref{eq:thm1-log} (dropping $p\ge 0$) yields \eqref{eq:thm1-pointwise}.
+
+\emph{Step 9 (Smooth physical realizability of the Bessel extremizer).} Equality in \eqref{eq:bessel-ineq} holds iff $a(k) = c/W(|k|R_{\mathrm{in}})$. An axisymmetric azimuthal surface current sheet $K_\phi(z)$ on $\{\rho = R_s\}$ ($R_s \in [R_{\mathrm{in}}, 2R_{\mathrm{in}})$) generates interior field $\widehat{B}_z(\rho,k) = \mu_0 |k| R_s K_1(|k|R_s)\,I_0(|k|\rho)\,\widehat{K}_\phi(k)$ (verified by the Wronskian $I_0(y)K_1(y)+I_1(y)K_0(y)=1/y$). Matching $a(k)$ requires
+\[
+  \widehat{K}_\phi(k) = \frac{c}{\mu_0 |k| R_s K_1(|k|R_s)\,W(|k|R_{\mathrm{in}})}.
+\]
+As $|k|\to 0$, $|k|R_s K_1(|k|R_s)\to 1$ and $W\to 1$, so $\widehat{K}_\phi(0) = c/\mu_0$ (finite total current). As $|k|\to\infty$, $W(|k|R_{\mathrm{in}})\sim e^{2|k|R_{\mathrm{in}}}/(2\pi R_{\mathrm{in}}^2|k|^2)$ and $|k|R_s K_1(|k|R_s)\sim\sqrt{\pi R_s/2}\,|k|^{1/2}e^{-|k|R_s}$, so their product grows as $\sqrt{R_s/(8\pi R_{\mathrm{in}}^4)}\,|k|^{-3/2}e^{(2R_{\mathrm{in}}-R_s)|k|}$; hence
+\[
+  \widehat{K}_\phi(k) \sim \frac{c}{\mu_0}\sqrt{\frac{8\pi R_{\mathrm{in}}^4}{R_s}}\,|k|^{3/2}\,e^{-(2R_{\mathrm{in}}-R_s)|k|} \qquad (|k|\to\infty),
+\]
+which decays exponentially because $(2R_{\mathrm{in}}-R_s)|k|>0$ for every $R_s\in[R_{\mathrm{in}}, 2R_{\mathrm{in}})$ (including at the bore boundary $R_s = R_{\mathrm{in}}$, where $2R_{\mathrm{in}}-R_s = R_{\mathrm{in}} > 0$). Thus $K_\phi \in C^\infty(\mathbb{R})$ is a real-analytic surface current sheet of unbounded axial extent ($z\in\mathbb{R}$) producing a finite-energy 3D magnetostatic field attaining \eqref{eq:bessel-ineq}, while compactly supported finite-length truncations $K_\phi(z)\chi(z/L_c)$ approach $C_{\mathrm{cyl}}$ arbitrarily closely as $L_c\to\infty$.
+\end{proof}
+
+\begin{theorem}[Unified one-parameter joint radial--axial master law for tokamaks, stellarators, and finite solenoids]
+\label{thm:unified}
+Assume \textup{(H1)--(H4)} with hollow central bore $\Omega_s \subset \{\rho \ge R_0\}$ ($R_0 > 0$). For every $\lambda \ge 0$, define the globally Lipschitz field (divergence-free on $\{\rho > R_0\}$)
+\begin{equation}
+\label{eq:vlam}
+  \mathbf{v}_\lambda(\mathbf{x}) := \begin{cases}
+    \left(-\dfrac{\rho}{R_0^2} - \lambda\rho\right)\hat{\boldsymbol{\rho}} + 2\lambda z\,\hat{\mathbf{z}}, & \rho \le R_0,\\[8pt]
+    \left(-\dfrac{1}{\rho} - \lambda\rho\right)\hat{\boldsymbol{\rho}} + 2\lambda z\,\hat{\mathbf{z}}, & \rho > R_0.
+  \end{cases}
+\end{equation}
+Then:
+\begin{equation}
+\label{eq:thm2-id}
+\begin{aligned}
+  &\int_{\rho>R_0}\!\left[\left(\frac{1}{\rho^2}+\lambda\right)B_\phi^2 + \left(\lambda-\frac{1}{\rho^2}\right)B_\rho^2 - 2\lambda B_z^2\right]\frac{dV}{\mu_0}\\
+  &\quad - \int_{\rho<R_0}\!\left[\left(\frac{1}{R_0^2}+2\lambda\right)B_z^2 - \lambda(B_\rho^2+B_\phi^2)\right]\frac{dV}{\mu_0}
+  - \int_{\rho<R_0}\frac{2p}{R_0^2}\,dV
+  = \int_{\Omega_s} I_\sigma(\mathbf{x};\lambda)\,dV,
+\end{aligned}
+\end{equation}
+where $I_\sigma(\mathbf{x};\lambda) := \left(\frac{1}{\rho^2}-\lambda\right)\sigma_{\rho\rho} - \left(\frac{1}{\rho^2}+\lambda\right)\sigma_{\phi\phi} + 2\lambda\sigma_{zz}$. Moreover, at a.e.\ $\mathbf{x}\in\Omega_s$ (with no sign assumption on $\sigma_{\rho\rho}$),
+\begin{equation}
+\label{eq:thm2-stress}
+  |I_\sigma(\mathbf{x};\lambda)| \le \max\!\left(\frac{1}{\rho^2}+\lambda,\; 2\lambda\right)\sigma_Y^{\mathrm{Tresca}}(\mathbf{x}), \qquad\text{and}\qquad
+  |I_\sigma(\mathbf{x};\lambda)| \le 2\sqrt{\lambda^2 + \frac{1}{3\rho^4}}\;\sigma_Y^{\mathrm{vM}}(\mathbf{x}).
+\end{equation}
+For discrete 3D D-coils and non-planar stellarators (where $B_\rho, B_z \neq 0$, and with optional plasma pressure $p\ge 0$), all three field components enter explicitly in \eqref{eq:thm2-id} while the pointwise stress ceilings \eqref{eq:thm2-stress} remain unchanged.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (Application of Lemma~\ref{lem:cutoff}).} $\mathbf{v}_\lambda = -\mathbf{v}_{\mathrm{cyl},R_0} + \lambda(-\rho\hat{\boldsymbol{\rho}}+2z\hat{\mathbf{z}})$ is continuous across $\{\rho=R_0\}$, satisfies $|\mathbf{v}_\lambda(\mathbf{x})| \le 1/R_0 + 2\lambda|\mathbf{x}|$, and has bounded weak gradient on $\mathbb{R}^3$.
+
+\emph{Step 2 (Symmetric gradient and contractions).} On $\{\rho > R_0\}$, $\mathbf{D}(\mathbf{v}_\lambda) = \operatorname{diag}(\rho^{-2}-\lambda,\; -\rho^{-2}-\lambda,\; 2\lambda)$, which is traceless ($\nabla\cdot\mathbf{v}_\lambda = 0$); on $\{\rho < R_0\}$, $\mathbf{D}(\mathbf{v}_\lambda) = \operatorname{diag}(-R_0^{-2}-\lambda,\; -R_0^{-2}-\lambda,\; 2\lambda)$ with $\nabla\cdot\mathbf{v}_\lambda = -2/R_0^2$. Direct substitution of $T_{\rho\rho}, T_{\phi\phi}, T_{zz}$ into \eqref{eq:weighted-virial-master} yields \eqref{eq:thm2-id}.
+
+\emph{Step 3 (Sharp pointwise Tresca bound).} If $\lambda \le 1/\rho^2$, rewrite $I_\sigma = (\rho^{-2}-\lambda)(\sigma_{\rho\rho}-\sigma_{\phi\phi}) + 2\lambda(\sigma_{zz}-\sigma_{\phi\phi})$. Both weights are non-negative, so $|I_\sigma| \le [(\rho^{-2}-\lambda)+2\lambda]\sigma_Y^{\mathrm{Tresca}} = (\rho^{-2}+\lambda)\sigma_Y^{\mathrm{Tresca}}$. If $\lambda \ge 1/\rho^2$, rewrite $I_\sigma = (\lambda-\rho^{-2})(\sigma_{zz}-\sigma_{\rho\rho}) + (\lambda+\rho^{-2})(\sigma_{zz}-\sigma_{\phi\phi})$; both weights are non-negative, giving $|I_\sigma| \le [(\lambda-\rho^{-2})+(\lambda+\rho^{-2})]\sigma_Y^{\mathrm{Tresca}} = 2\lambda\sigma_Y^{\mathrm{Tresca}}$. Combining both cases proves the Tresca bound in \eqref{eq:thm2-stress} (attained whenever $\sigma_{\rho\rho}=\sigma_{zz}=\sigma_{\phi\phi}+\sigma_Y$ for $\lambda\le\rho^{-2}$, or $\sigma_{\rho\rho}=\sigma_{\phi\phi}=\sigma_{zz}-\sigma_Y$ for $\lambda\ge\rho^{-2}$).
+
+\emph{Step 4 (Sharp pointwise von Mises bound).} Since $\mathbf{D}(\mathbf{v}_\lambda)$ is traceless on $\{\rho > R_0\}$, $I_\sigma = \boldsymbol{\sigma}_{\mathrm{dev}}:\mathbf{D}(\mathbf{v}_\lambda)$. By Frobenius Cauchy--Schwarz,
+\[
+  |I_\sigma| \le \|\boldsymbol{\sigma}_{\mathrm{dev}}\|_F\|\mathbf{D}(\mathbf{v}_\lambda)\|_F
+  = \sqrt{\frac{2}{3}}\,\sigma_{\mathrm{vM}}\sqrt{\left(\frac{1}{\rho^2}-\lambda\right)^2 + \left(-\frac{1}{\rho^2}-\lambda\right)^2 + (2\lambda)^2}
+  = 2\sqrt{\lambda^2 + \frac{1}{3\rho^4}}\;\sigma_{\mathrm{vM}}.
+\]
+\end{proof}
+
+\begin{corollary}[Tokamak wedging--bursting ceiling and solenoid phase transition at $\alpha_* \approx 1.8743$]
+\label{cor:tokamak-solenoid}
+Under the hypotheses of Theorem~\ref{thm:unified} (in particular, hollow central bore $\Omega_s\subset\{\rho\ge R_0\}$ with $R_0 > 0$):
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Axisymmetric pure-toroidal magnets ($B_\rho = B_z = 0$ on $\mathbb{R}^3$, $p=0$).} For every $\lambda \ge 0$,
+  \begin{equation}
+  \label{eq:tokamak-bound}
+    \int_{\mathbb{R}^3}\!\left(\frac{1}{\rho^2}+\lambda\right)\frac{B_\phi^2}{\mu_0}\,dV \le \int_{\Omega_s}\max\!\left(\frac{1}{\rho^2}+\lambda,\; 2\lambda\right)\sigma_Y^{\mathrm{Tresca}}(\mathbf{x})\,dV,
+  \end{equation}
+  and analogously with $2\sqrt{\lambda^2+1/(3\rho^4)}\,\sigma_Y^{\mathrm{vM}}(\mathbf{x})$. Evaluating at $\lambda = 1/R_{\mathrm{inboard}}^2$ cancels $\sigma_{\rho\rho}$ locally at the inboard vault, while optimizing $\lambda > 0$ globally (e.g.\ $\lambda R_1^2 \approx 0.1\text{--}0.2$ in Section~\ref{sec:numerics}) couples wedging hoop compression ($\sigma_{\phi\phi}<0$) with vertical bursting tension ($\sigma_{zz}>0$) inside one shared yield budget. (Discrete 3D D-coils and non-planar stellarators with $B_\rho, B_z \neq 0$ are governed by the full identity \eqref{eq:thm2-id} of Theorem~\ref{thm:unified}.)
+  \item[\textup{(b)}] \textbf{Exact finite-solenoid axial-pinch phase transition.} Negating \eqref{eq:thm2-id} for a poloidal solenoid ($B_\phi=0$, $p=0$, $\Omega_s\subset\{R_{\mathrm{in}}\le\rho\le R_{\mathrm{out}}, |z|\le L/2\}$, $L>0$, $\alpha := R_{\mathrm{out}}/R_{\mathrm{in}} > 1$) gives, for every $\lambda \ge 0$,
+  \begin{equation}
+  \label{eq:solenoid-lam}
+  \begin{aligned}
+    &(1 + 2\lambda R_{\mathrm{in}}^2)\frac{1}{L}\int_{-\infty}^\infty\!\left\langle\frac{B_z^2}{2\mu_0}\right\rangle_{\rho<R_{\mathrm{in}}}\!dz - \frac{\lambda}{2\pi L}\int_{\mathbb{R}^3}\frac{B_\rho^2}{\mu_0}\,dV\\
+    &\qquad \le \sigma_Y^{\mathrm{Tresca}}\int_1^\alpha \max\!\left(\frac{1}{u^2}+\lambda R_{\mathrm{in}}^2,\; 2\lambda R_{\mathrm{in}}^2\right)u\,du.
+  \end{aligned}
+  \end{equation}
+  Let $\alpha_* = 1.8742631665\ldots$ be the unique root $>1$ of $\alpha_*^2 - 1 = 4\ln\alpha_*$. In the bulk-uniform long-solenoid limit $L/R_{\mathrm{out}}\to\infty$ with $\frac{1}{L R_{\mathrm{in}}^2}\int_{\mathbb{R}^3}\frac{B_\rho^2}{\mu_0}\,dV \to 0$ (which holds for axially uniform bulk windings whose radial fringing is confined to $o(L)$ end zones, whereas axially modulated wall-confined windings can violate it; finite-$L$ coils are governed directly by \eqref{eq:solenoid-lam}), minimizing \eqref{eq:solenoid-lam} over $\lambda \ge 0$ yields, for a uniform interior bore field $B_0$, the \textbf{exact, zero-gap, two-regime Tresca ceiling}:
+  \begin{equation}
+  \label{eq:solenoid-phase}
+    \frac{B_0^2}{2\mu_0} \le \begin{cases}
+      \sigma_Y^{\mathrm{Tresca}}\ln\alpha, & \alpha \ge \alpha_* \quad\text{(Regime~I)},\\
+      \sigma_Y^{\mathrm{Tresca}}\ln r_c(\alpha), & 1 < \alpha < \alpha_* \quad\text{(Regime~II)},
+    \end{cases}
+  \end{equation}
+  where $r_c(\alpha) \in (1,\alpha)$ is the unique solution of $2\ln r_c + \frac{1}{2}r_c^2 = \alpha^2 - \frac{1}{2}$, equivalently $r_c(\alpha) = \sqrt{2\,W_0(\frac{1}{2}e^{\alpha^2-1/2})}$ (principal Lambert $W$ branch).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For Part~(a), substituting $B_\rho = B_z = 0$ and $p = 0$ into \eqref{eq:thm2-id}--\eqref{eq:thm2-stress} yields $\int_{\rho>R_0}(\rho^{-2}+\lambda)\frac{B_\phi^2}{\mu_0}\,dV + \int_{\rho<R_0}\lambda\frac{B_\phi^2}{\mu_0}\,dV \le \int_{\Omega_s}\max(\rho^{-2}+\lambda,2\lambda)\sigma_Y^{\mathrm{Tresca}}\,dV$. On the support-free bore $\{\rho<R_0\}$ ($\boldsymbol{\sigma}=\mathbf{0}$, $p=0$), weak equilibrium $\nabla\cdot\mathbf{T}_M=\mathbf{0}$ with $B_\rho=B_z=0$ forces $\partial_\rho(\rho^2 B_\phi^2) = \partial_z(B_\phi^2) = \partial_\phi(B_\phi^2) = 0$ in $\mathcal{D}'(\{0<\rho<R_0\})$; because $B_\phi\in L^2(\mathbb{R}^3)$, this implies $B_\phi = 0$ a.e.\ on $\{\rho<R_0\}$, extending the integral to all of $\mathbb{R}^3$ and proving \eqref{eq:tokamak-bound}.
+
+For Part~(b), negating \eqref{eq:thm2-id} with $R_0 = R_{\mathrm{in}}$, $B_\phi = 0$, $p = 0$, dropping the non-negative terms $\int_{\rho>R_{\mathrm{in}}}\frac{2\lambda B_z^2}{\mu_0}\,dV \ge 0$ and $\int_{\rho>R_{\mathrm{in}}}\frac{B_\rho^2}{\mu_0\rho^2}\,dV \ge 0$, dividing by $2\pi L$, and substituting $u = \rho/R_{\mathrm{in}}$ (so $\rho\,d\rho = R_{\mathrm{in}}^2 u\,du$) yields the dimensionally consistent inequality \eqref{eq:solenoid-lam}.
+
+To evaluate $\min_{\lambda\ge 0}$ in \eqref{eq:solenoid-lam} under $\frac{1}{L R_{\mathrm{in}}^2}\int_{\mathbb{R}^3}\frac{B_\rho^2}{\mu_0}\,dV\to 0$, set $\hat\lambda := \lambda R_{\mathrm{in}}^2 \ge 0$ and write $P_{\mathrm{cap}}$ for the right-hand side of \eqref{eq:solenoid-phase}. For $\alpha \ge \alpha_*$ (Regime~I), $\hat\lambda = 0$ gives the upper bound $P_{\mathrm{cap}} = \sigma_Y^{\mathrm{Tresca}}\ln\alpha$. To certify zero duality gap (and hence global optimality of $\hat\lambda = 0$) for \emph{every} $\alpha \ge \alpha_*$, define the 1D bulk stress profile on $[R_{\mathrm{in}}, R_{\mathrm{out}}]$ by
+\[
+  \bar\sigma_{\rho\rho}(\rho) = -\sigma_Y\ln\!\left(\frac{R_{\mathrm{out}}}{\rho}\right), \qquad
+  \bar\sigma_{\phi\phi}(\rho) = \bar\sigma_{\rho\rho}(\rho) + \sigma_Y, \qquad
+  \bar\sigma_{zz}(\rho) = \bar\sigma_{\rho\rho}(\rho) + s\,\sigma_Y,
+\]
+where $s := \frac{1}{2} - \frac{2\ln\alpha}{\alpha^2 - 1}$. Because $\alpha\ge\alpha_*$ implies $\alpha^2 - 1 \ge 4\ln\alpha > 0$, we have $s\in[0,\frac{1}{2})\subset[0,1)$, so $\bar\sigma_{\rho\rho}(\rho)\le\bar\sigma_{zz}(\rho)<\bar\sigma_{\phi\phi}(\rho)=\bar\sigma_{\rho\rho}(\rho)+\sigma_Y$ everywhere on $[R_{\mathrm{in}}, R_{\mathrm{out}}]$. Thus Tresca yield $\bar\sigma_1-\bar\sigma_3=\sigma_Y$ holds globally for all $\alpha\ge\alpha_*$, radial equilibrium $\frac{d\bar\sigma_{\rho\rho}}{d\rho}+\frac{\bar\sigma_{\rho\rho}-\bar\sigma_{\phi\phi}}{\rho}=0$ holds with $\bar\sigma_{\rho\rho}(R_{\mathrm{out}})=0$ and $-\bar\sigma_{\rho\rho}(R_{\mathrm{in}})=\sigma_Y\ln\alpha = P_{\mathrm{cap}}$, and the net axial pinch force matches exactly:
+\[
+  -\int_{R_{\mathrm{in}}}^{R_{\mathrm{out}}}\bar\sigma_{zz}(\rho)\,2\pi\rho\,d\rho
+  = \pi R_{\mathrm{in}}^2\sigma_Y\!\left[\left(\frac{\alpha^2-1}{2}-\ln\alpha\right) - s(\alpha^2-1)\right]
+  = \pi R_{\mathrm{in}}^2\sigma_Y\ln\alpha = \pi R_{\mathrm{in}}^2 P_{\mathrm{cap}}.
+\]
+
+For $1 < \alpha < \alpha_*$ (Regime~II), choosing $\hat\lambda = 1/r_c(\alpha)^2 \in (\alpha^{-2}, 1)$ splits the integral in \eqref{eq:solenoid-lam} at $u = r_c$:
+\[
+  \int_1^{r_c}\!\left(\frac{1}{u^2}+\frac{1}{r_c^2}\right)u\,du + \int_{r_c}^\alpha \frac{2}{r_c^2}u\,du
+  = \ln r_c + \frac{1}{r_c^2}\!\left(\alpha^2 - \frac{1}{2} - \frac{1}{2}r_c^2\right)
+  = \left(1 + \frac{2}{r_c^2}\right)\ln r_c.
+\]
+Dividing by $1 + 2\hat\lambda = 1 + 2/r_c^2$ yields the upper bound $P_{\mathrm{cap}} = \sigma_Y^{\mathrm{Tresca}}\ln r_c(\alpha) < \sigma_Y^{\mathrm{Tresca}}\ln\alpha$ (with thin-wall asymptotics $\ln r_c(1+\varepsilon) = \frac{2}{3}\varepsilon + O(\varepsilon^2)$, beating the 1D log limit by $3/2$). The corresponding two-zone 1D bulk Tresca profile consists of an inner hoop-tension core $\rho\in[R_{\mathrm{in}}, r_c R_{\mathrm{in}}]$ with $\bar\sigma_{\rho\rho}(\rho) = -\sigma_Y\ln(r_c R_{\mathrm{in}}/\rho)$, $\bar\sigma_{\phi\phi}=\bar\sigma_{\rho\rho}+\sigma_Y$, $\bar\sigma_{zz}=\bar\sigma_{\rho\rho}$, surrounded by an outer axial-compression jacket $\rho\in(r_c R_{\mathrm{in}}, \alpha R_{\mathrm{in}}]$ with $\bar\sigma_{\rho\rho}=\bar\sigma_{\phi\phi}=0$, $\bar\sigma_{zz} = -\sigma_Y$. Both zones satisfy radial equilibrium, continuity of $\bar\sigma_{\rho\rho}=0$ across $\rho = r_c R_{\mathrm{in}}$, Tresca yield $\bar\sigma_1-\bar\sigma_3=\sigma_Y$, $-\bar\sigma_{\rho\rho}(R_{\mathrm{in}}) = \sigma_Y\ln r_c = P_{\mathrm{cap}}$, and net axial balance $-\int_{R_{\mathrm{in}}}^{R_{\mathrm{out}}}\bar\sigma_{zz}(\rho)\,2\pi\rho\,d\rho = \pi R_{\mathrm{in}}^2\sigma_Y[\frac{1}{2}(r_c^2-1)-\ln r_c + (\alpha^2-r_c^2)] = \pi R_{\mathrm{in}}^2 P_{\mathrm{cap}}$.
+
+\emph{Rigorous finite-$L$ 3D attainment in both regimes.} Fix $\alpha > 1$, let $L\gg R_{\mathrm{out}}$, and set the taper width $\delta L := \sqrt{L R_{\mathrm{out}}}$ (so $R_{\mathrm{out}}\ll \delta L\ll L$). Place an even smooth azimuthal surface current sheet $K_\phi(z) = (B_0/\mu_0)\eta(z)$ on $\{\rho=R_{\mathrm{in}},\;|z|\le L/2\}$, where $\eta\in C_c^\infty((-L/2,L/2))$ satisfies $0\le\eta\le 1$, $\eta(z)=1$ for $|z|\le L/2-\delta L$, $\eta$ is monotone on each taper interval $[-L/2, -L/2+\delta L]$ and $[L/2-\delta L, L/2]$ (so $\|\eta'\|_{L^1}=2$), $|\eta^{(m)}(z)|\le C_m(\delta L)^{-m}$, and $B_0^2/(2\mu_0) = \gamma P_{\mathrm{cap}}$ ($\gamma\in(0,1)$ chosen below). Its exact 3D Biot--Savart field has $B_\phi\equiv 0$, finite energy, and vanishing averaged fringing $\frac{1}{L R_{\mathrm{in}}^2}\int_{\mathbb{R}^3}\frac{B_\rho^2}{\mu_0}\,dV = O\!\left(\frac{B_0^2}{\mu_0}\frac{R_{\mathrm{in}}^2}{L\,\delta L}\ln\frac{\delta L}{R_{\mathrm{in}}}\right)\to 0$. On the current sheet $\rho=R_{\mathrm{in}}$, the exact Lorentz surface tractions are $f_\rho(z)=K_\phi(z)\bar B_z(R_{\mathrm{in}},z)$ (even) and $f_z(z)=-K_\phi(z)B_\rho(R_{\mathrm{in}},z)$ (odd), both vanishing identically near $z=\pm L/2$. Define the normalized profiles
+\[
+  q(z) := \frac{f_\rho(z)}{P_{\mathrm{cap}}}, \qquad
+  h(z) := -\frac{2}{R_{\mathrm{in}} P_{\mathrm{cap}}}\int_z^{L/2} f_z(\tilde z)\,d\tilde z
+\]
+(so $h(\pm L/2)=h'(\pm L/2)=q(\pm L/2)=0$ and $h'(z)=2f_z(z)/(R_{\mathrm{in}}P_{\mathrm{cap}})$), and define on $\Omega_s=\{R_{\mathrm{in}}\le\rho\le R_{\mathrm{out}},\;|z|\le L/2\}$ the axisymmetric stress tensor
+\[
+  \sigma_{\rho\rho}(\rho,z) := q(z)\bar\sigma_{\rho\rho}(\rho),\quad
+  \sigma_{zz}(\rho,z) := h(z)\bar\sigma_{zz}(\rho),\quad
+  \sigma_{\rho z}(\rho,z) := \frac{h'(z)}{\rho}\int_\rho^{R_{\mathrm{out}}}\bar\sigma_{zz}(\tilde\rho)\,\tilde\rho\,d\tilde\rho,
+\]
+and $\sigma_{\phi\phi}(\rho,z) := q(z)\bar\sigma_{\phi\phi}(\rho) + \rho\,\partial_z\sigma_{\rho z}(\rho,z)$ (with $\sigma_{\rho\phi}=\sigma_{\phi z}=0$). Direct differentiation verifies \emph{exact} weak 3D equilibrium $\nabla\cdot(\boldsymbol{\sigma}+\mathbf{T}_M)=\mathbf{0}$ on all of $\mathbb{R}^3$: both equilibrium PDEs hold identically in $\Omega_s$, normal tractions $(\sigma_{\rho\rho},\sigma_{\rho z})$ are continuous across $\rho=r_c R_{\mathrm{in}}$ in Regime~II, all outer and end faces ($\rho=R_{\mathrm{out}}$, $z=\pm L/2$) are strictly traction-free, and at $\rho=R_{\mathrm{in}}$ we have $\sigma_{\rho\rho}(R_{\mathrm{in}},z)=-f_\rho(z)$ and $\sigma_{\rho z}(R_{\mathrm{in}},z)=\frac{h'(z)}{R_{\mathrm{in}}}(-\frac{1}{2}R_{\mathrm{in}}^2 P_{\mathrm{cap}})=-f_z(z)$ identically! In Fourier space, $\widehat{\bar B}_z(R_{\mathrm{in}},k)-\frac{1}{2}\mu_0\widehat K_\phi(k) = -\mu_0 |k|R_{\mathrm{in}} I_1(|k|R_{\mathrm{in}})K_0(|k|R_{\mathrm{in}})\widehat K_\phi(k)$ and $\widehat B_\rho(R_{\mathrm{in}},k) + \frac{1}{2}i\mu_0 k R_{\mathrm{in}}\widehat K_\phi(k) = -i\mu_0 k R_{\mathrm{in}}[I_1(|k|R_{\mathrm{in}})K_1(|k|R_{\mathrm{in}})-\frac{1}{2}]\widehat K_\phi(k)$. Because $m_1(y) := y I_1(y)K_0(y)$ satisfies $|m_1(y)|\le C y^{3/2}$ and $m_2(y) := y[I_1(y)K_1(y)-\frac{1}{2}]$ satisfies $|m_2(y)|\le C y^{5/2}$ for all $y>0$ (using $I_1(y)K_1(y)=\frac{1}{2}+O(y^2|\ln y|)$ as $y\to 0^+$), while $|\widehat\eta(k)|\le 2/|k|$ for $|k|\le 1/\delta L$ and $|\widehat\eta(k)|\le C_m(\delta L)^{1-m}|k|^{-m}$ for $|k|>1/\delta L$ ($m=3,4,5$), splitting the inverse Fourier integral at $|k|=1/\delta L$ yields $\|\bar B_z(R_{\mathrm{in}},\cdot)-\frac{1}{2}B_0\eta\|_{L^\infty} \le C B_0(R_{\mathrm{in}}/\delta L)^{3/2}$ and $\|B_\rho(R_{\mathrm{in}},\cdot)+\frac{1}{2}B_0 R_{\mathrm{in}}\eta'\|_{L^\infty} \le C B_0(R_{\mathrm{in}}/\delta L)^{5/2}$. Consequently, $\|q-\gamma\eta^2\|_{L^\infty} = O((R_{\mathrm{out}}/L)^{3/4})$, $\|h-\gamma\eta^2\|_{L^\infty} = O((L/R_{\mathrm{in}})(R_{\mathrm{in}}/\delta L)^{5/2}) = O((R_{\mathrm{out}}/L)^{1/4})$, $\|\sigma_{\rho z}\|_{L^\infty} = O((R_{\mathrm{out}}/L)^{1/2})\sigma_Y$, and $\|\rho\,\partial_z\sigma_{\rho z}\|_{L^\infty} = O(R_{\mathrm{out}}/L)\sigma_Y$. Writing $\boldsymbol{\sigma} = \gamma\eta(z)^2\bar{\boldsymbol{\sigma}}(\rho) + \mathbf{E}(\rho,z)$ gives $\|\mathbf{E}\|_{L^\infty(\Omega_s)}\le C_\alpha (R_{\mathrm{out}}/L)^{1/4}\sigma_Y$, so by Weyl's eigenvalue inequality $(\sigma_1-\sigma_3)(\rho,z) \le [\gamma + 2C_\alpha(R_{\mathrm{out}}/L)^{1/4}]\sigma_Y$ everywhere on $\Omega_s$. Setting $\gamma = 1 - 2C_\alpha(R_{\mathrm{out}}/L)^{1/4} \to 1^-$ produces exact traction-free 3D Tresca-feasible equilibria whose bore pressure $\frac{1}{L}\int_{-\infty}^\infty\langle B_z^2/(2\mu_0)\rangle_{\rho<R_{\mathrm{in}}}\,dz = \gamma(1-O(\delta L/L))P_{\mathrm{cap}} \to P_{\mathrm{cap}}$ as $L/R_{\mathrm{out}}\to\infty$, proving zero duality gap in both regimes.
+\end{proof}
+
+\begin{remark}[Axis singularity of naive $-\hat{\boldsymbol{\rho}}/\rho$]
+\label{rem:axis-sing}
+For $p=0$ and smooth fields near the $z$-axis, applying Lemma~\ref{lem:cutoff} to $\mathbf{v}_0$ without the hollow-bore restriction $\Omega_s\subset\{\rho\ge R_0\}$ and sending $R_0 \to 0^+$ at $\lambda = 0$ (interpreting the $\rho^{-2}$-weighted integrals in the principal-value sense $\lim_{R_0\to 0^+}\int_{\rho>R_0}$) produces non-zero axis boundary terms:
+$\int_{\mathbb{R}^3}\frac{B_\phi^2 - B_\rho^2}{\mu_0\rho^2}\,dV - 2\pi\int_{-\infty}^\infty \frac{B_z(0,0,z)^2}{2\mu_0}\,dz = \int_{\Omega_s}\frac{\sigma_{\rho\rho}-\sigma_{\phi\phi}}{\rho^2}\,dV - 2\pi\int_{-\infty}^\infty\frac{\sigma_{xx}(0,0,z)+\sigma_{yy}(0,0,z)}{2}\,dz$.
+Thus naive $\mathbf{v}=-\hat{\boldsymbol{\rho}}/\rho$ fails whenever a central solenoid ($B_z\neq 0$) or solid bucking column ($\sigma_{xx}+\sigma_{yy}<0$) sits at $\rho=0$; the $R_0$-regularization in Theorem~\ref{thm:unified} eliminates this singularity and captures bucked tokamak--solenoid cancellation exactly, while Theorem~\ref{thm:deviatoric} covers solid central columns ($R_0 = 0$).
+\end{remark}
+
+\begin{theorem}[3D deviatoric-stress global energy law: hydrostatic-invariant refinement of Parker--Levy and Moon]
+\label{thm:deviatoric}
+Assume \textup{(H1)--(H4)} for any bounded $\Omega_s \subset \mathbb{R}^3$ (no hollow bore required) and any unit axis $\hat{\mathbf{n}} \in S^2$. Set $B_\parallel := \mathbf{B}\cdot\hat{\mathbf{n}}$ and $\mathbf{B}_\perp := \mathbf{B} - B_\parallel\hat{\mathbf{n}}$. Then
+\begin{equation}
+\label{eq:thm3-id}
+  \int_{\mathbb{R}^3}\frac{|\mathbf{B}_\perp|^2 - 2 B_\parallel^2}{\mu_0}\,dV = \int_{\Omega_s}\bigl(3\,\hat{\mathbf{n}}^T\boldsymbol{\sigma}\hat{\mathbf{n}} - \operatorname{tr}\boldsymbol{\sigma}\bigr)\,dV,
+\end{equation}
+and under \textbf{either} Tresca ($\sigma_Y = \sigma_Y^{\mathrm{Tresca}}$) \textbf{or} von Mises ($\sigma_Y = \sigma_Y^{\mathrm{vM}}$) alone (with no tensile bound $\sigma_T$, invariant under arbitrary hydrostatic stress and arbitrary isotropic plasma pressure $p$), writing $E_\parallel := \int_{\mathbb{R}^3}\frac{B_\parallel^2}{2\mu_0}\,dV$, $E_\perp := \int_{\mathbb{R}^3}\frac{|\mathbf{B}_\perp|^2}{2\mu_0}\,dV$, and $f_\perp := E_\perp/E_{\mathrm{mag}} \in [0,1]$, the \textbf{deviatoric magnetic energy anisotropy} obeys
+\begin{equation}
+\label{eq:thm3-bound}
+  |E_\perp - 2 E_\parallel| = \frac{1}{2}\left|\int_{\mathbb{R}^3}\frac{|\mathbf{B}_\perp|^2 - 2 B_\parallel^2}{\mu_0}\,dV\right| \le \int_{\Omega_s}\sigma_Y(\mathbf{x})\,dV \le \sigma_Y\,V_s,
+\end{equation}
+equivalently $E_{\mathrm{mag}} \le \sigma_Y V_s / |2 - 3 f_\perp|$ whenever $f_\perp \neq 2/3$. Consequently, any purely toroidal ($B_\parallel=0$, $f_\perp=1$) or purely transverse ($B_z=0$, e.g.\ long accelerator dipole/quadrupole straight section) field obeys $E_{\mathrm{mag}} \le \sigma_Y V_s$ ($3\times$ tighter than the 3D Rankine Parker--Levy limit $3\sigma_T V_s$ at $\sigma_T=\sigma_Y$), and in the purely axial limit ($f_\perp\to 0$) $E_{\mathrm{mag}} \le \frac{1}{2}\sigma_Y V_s$ ($6\times$ tighter than $3\sigma_T V_s$ at $\sigma_T=\sigma_Y$, sharp when $\sigma_{\rho\rho}=\sigma_{\phi\phi}=\sigma_{zz}+\sigma_Y$). Conversely, fields with $f_\perp = 2/3$ ($E_\perp = 2 E_\parallel$) have vanishing deviatoric moment along $\hat{\mathbf{n}}$ and remain unconstrained by Theorem~\ref{thm:deviatoric} alone along that axis.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1.} Rotate coordinates so $\hat{\mathbf{n}}=\hat{\mathbf{z}}$ and set $\mathbf{v}_{\mathrm{dev}}(\mathbf{x}) := (-x,-y,2z) = -\rho\hat{\boldsymbol{\rho}}+2z\hat{\mathbf{z}}$. Then $|\mathbf{v}_{\mathrm{dev}}(\mathbf{x})| \le 2|\mathbf{x}|$, $\mathbf{D}(\mathbf{v}_{\mathrm{dev}}) = \operatorname{diag}(-1,-1,2)$ is constant and traceless ($\nabla\cdot\mathbf{v}_{\mathrm{dev}}\equiv 0$), and Lemma~\ref{lem:cutoff} applies.
+
+\emph{Step 2.} Because $\nabla\cdot\mathbf{v}_{\mathrm{dev}}\equiv 0$, $p$ drops out identically, $-\mathbf{T}_M:\mathbf{D}(\mathbf{v}_{\mathrm{dev}}) = T_{xx}+T_{yy}-2T_{zz} = (B_x^2+B_y^2-2B_z^2)/\mu_0 = (|\mathbf{B}_\perp|^2 - 2B_\parallel^2)/\mu_0$, and $\boldsymbol{\sigma}:\mathbf{D}(\mathbf{v}_{\mathrm{dev}}) = 2\sigma_{zz}-\sigma_{xx}-\sigma_{yy} = 3\sigma_{zz}-\operatorname{tr}\boldsymbol{\sigma} = (\sigma_{zz}-\sigma_{xx})+(\sigma_{zz}-\sigma_{yy})$, proving \eqref{eq:thm3-id}.
+
+\emph{Step 3.} Under Tresca, $|(\sigma_{zz}-\sigma_{xx})+(\sigma_{zz}-\sigma_{yy})| \le 2\sigma_Y^{\mathrm{Tresca}}(\mathbf{x})$. Under von Mises, since $\mathbf{D}(\mathbf{v}_{\mathrm{dev}})$ is traceless with $\|\mathbf{D}(\mathbf{v}_{\mathrm{dev}})\|_F = \sqrt{6}$, Frobenius Cauchy--Schwarz gives $|\boldsymbol{\sigma}_{\mathrm{dev}}:\mathbf{D}(\mathbf{v}_{\mathrm{dev}})| \le \sqrt{\frac{2}{3}}\sigma_{\mathrm{vM}}\cdot\sqrt{6} = 2\sigma_{\mathrm{vM}} \le 2\sigma_Y^{\mathrm{vM}}(\mathbf{x})$. Dividing by $2$ proves \eqref{eq:thm3-bound}. Substituting $E_\perp = f_\perp E_{\mathrm{mag}}$ and $E_\parallel = (1-f_\perp)E_{\mathrm{mag}}$ gives $|E_\perp - 2E_\parallel| = |2 - 3f_\perp|E_{\mathrm{mag}}$, yielding $E_{\mathrm{mag}} \le \sigma_Y V_s / |2 - 3f_\perp|$ for $f_\perp \neq 2/3$ ($E_{\mathrm{mag}} \le \sigma_Y V_s$ at $f_\perp = 1$ and $E_{\mathrm{mag}} \le \frac{1}{2}\sigma_Y V_s$ as $f_\perp \to 0$).
+\end{proof}
+
+\begin{theorem}[3D arbitrary-field clear-spherical-bore law, cubic mass scaling, and exterior-multipole Tresca ceiling]
+\label{thm:spherical}
+Assume \textup{(H1)--(H4)} with $\Omega_s \subset \mathbb{R}^3\setminus B_R$ ($B_R := \{|\mathbf{x}|<R\}$, $V_{\mathrm{bore}} := \frac{4}{3}\pi R^3$), and suppose $B_R$ is current-free ($\nabla\cdot\mathbf{B}=0$, $\nabla\times\mathbf{B}=\mathbf{0}$ in $\mathcal{D}'(B_R)$).
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Arbitrary-3D-field clear-bore and cubic mass-rearrangement law (no $B_\phi=0$ assumption).} For any piecewise-$C^1$ radial profile $g:[0,\infty)\to\mathbb{R}$ with $g(0)=0$,
+  \begin{equation}
+  \label{eq:sph-gen}
+    -\mathbf{T}_M:\mathbf{D}\bigl(g(r)\hat{\mathbf{r}}\bigr) = \frac{1}{2\mu_0}\!\left[g'(r)\bigl(B_\theta^2+B_\phi^2\bigr) + \left(\frac{2g(r)}{r}-g'(r)\right)B_r^2\right],
+  \end{equation}
+  which is non-negative for all $(B_r,B_\theta,B_\phi)\in\mathbb{R}^3$ iff $0 \le g'(r) \le 2g(r)/r$. Taking the unique sharpest non-decreasing exterior profile $g(r)=r/R$ ($r\le R$), $g(r)\equiv 1$ ($r>R$) gives
+  \begin{equation}
+  \label{eq:thm4a-id}
+    \int_{B_R}\!\left(3p + \frac{|\mathbf{B}|^2}{2\mu_0}\right)dV + \int_{\mathbb{R}^3\setminus B_R}\frac{R}{r}\!\left(2p + \frac{B_r^2}{\mu_0}\right)dV = \int_{\Omega_s}\frac{R}{r}\bigl(\sigma_{\theta\theta}+\sigma_{\phi\phi}\bigr)\,dV.
+  \end{equation}
+  Under maximum tensile stress $\sigma_1(\mathbf{x})\le\sigma_T$ alone (allowing unbounded compression and arbitrary $B_\phi\neq 0$, including force-free helical coils), over all 3D structural shapes $\Omega_s\subset\mathbb{R}^3\setminus B_R$ of volume $V_s = M_s/\rho_s$,
+  \begin{equation}
+  \label{eq:thm4a-bound}
+    \frac{|\mathbf{B}(0)|^2}{2\mu_0} + 3\langle p\rangle_{B_R} \le \left\langle\frac{|\mathbf{B}|^2}{2\mu_0} + 3p\right\rangle_{B_R} \le 3\sigma_T\!\left[\left(1+\frac{V_s}{V_{\mathrm{bore}}}\right)^{2/3} - 1\right],
+  \end{equation}
+  equivalently (for $p\ge 0$, $\sigma_T > 0$, $\rho_s > 0$),
+  \begin{equation}
+  \label{eq:thm4a-mass}
+    M_s \ge \rho_s V_{\mathrm{bore}}\!\left[\left(1 + \frac{|\mathbf{B}(0)|^2}{6\mu_0\sigma_T}\right)^{3/2} - 1\right].
+  \end{equation}
+  \item[\textup{(b)}] \textbf{Exterior-multipole spherical Tresca/von Mises ceiling.} Suppose $p=0$, $\Omega_s\subset\{R\le r\le R_{\mathrm{out}}\}$, and all currents are confined to the surface-current shell $\partial B_R$ (so $\mathbf{B}$ is current-free on both $B_R$ and $\mathbb{R}^3\setminus\overline{B_R}$). Then for \emph{every} such field (with arbitrary interior and exterior multipoles, without requiring uniformity in $B_R$) and for both Tresca ($\sigma_Y = \sigma_Y^{\mathrm{Tresca}}$) and von Mises ($\sigma_Y = \sigma_Y^{\mathrm{vM}}$),
+  \begin{equation}
+  \label{eq:thm4b-unif}
+    \frac{|\mathbf{B}(0)|^2}{2\mu_0} \le 4\,\sigma_Y\ln\!\left(\frac{R_{\mathrm{out}}}{R}\right).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).}
+\emph{Step 1.} For $\mathbf{v}=g(r)\hat{\mathbf{r}}$, $\mathbf{D}(\mathbf{v})=\operatorname{diag}(g'(r), g(r)/r, g(r)/r)$. Using $T_{rr}=\frac{1}{2\mu_0}(B_r^2-B_\theta^2-B_\phi^2)$ and $T_{\theta\theta}+T_{\phi\phi}=-B_r^2/\mu_0$ yields \eqref{eq:sph-gen}, proving non-negativity for all $\mathbf{B}\in\mathbb{R}^3$ iff $0\le g'(r)\le 2g(r)/r$.
+
+\emph{Step 2.} Fixing $g(r)=r/R$ on $[0,R]$ gives $g(R)=1$; any non-decreasing extension to $r>R$ has $g(r)\ge 1$, so $g(r)\equiv 1$ minimizes the stress weight $g(r)/r$ pointwise. The resulting field $\mathbf{v}_{\mathrm{sph}}$ is globally Lipschitz ($|\mathbf{v}_{\mathrm{sph}}|\le 1$, $\|\nabla\mathbf{v}_{\mathrm{sph}}\|_F\le \sqrt{3}/R$), with $\nabla\cdot\mathbf{v}_{\mathrm{sph}}=3/R$ on $B_R$ and $2/r$ on $\mathbb{R}^3\setminus B_R$. Substituting into Lemma~\ref{lem:cutoff} and multiplying by $R$ gives \eqref{eq:thm4a-id}.
+
+\emph{Step 3 (Harmonic mean-value bound).} In current-free $B_R$, each Cartesian component $B_i$ ($i=1,2,3$) is harmonic. By the solid-ball mean-value property and Jensen's inequality, $B_i(0)^2 = (\frac{1}{|B_R|}\int_{B_R} B_i\,dV)^2 \le \frac{1}{|B_R|}\int_{B_R} B_i^2\,dV$; summing over $i=1,2,3$ gives $|\mathbf{B}(0)|^2 \le \langle|\mathbf{B}|^2\rangle_{B_R}$.
+
+\emph{Step 4 (Elementary bathtub rearrangement).} Drop the non-negative exterior integral in \eqref{eq:thm4a-id} and bound $\sigma_{\theta\theta}+\sigma_{\phi\phi}\le 2\sigma_T$. Let $R_{\mathrm{out}} := R(1+V_s/V_{\mathrm{bore}})^{1/3}$ and $S := \{R\le r\le R_{\mathrm{out}}\}$ so $|S| = V_s = |\Omega_s|$, hence $|S\setminus\Omega_s| = |\Omega_s\setminus S|$. Because $1/r \ge 1/R_{\mathrm{out}}$ on $S$ and $1/r \le 1/R_{\mathrm{out}}$ on $(\mathbb{R}^3\setminus B_R)\setminus S$,
+\[
+  \int_S\frac{1}{r}\,dV - \int_{\Omega_s}\frac{1}{r}\,dV
+  = \int_{S\setminus\Omega_s}\!\left(\frac{1}{r}-\frac{1}{R_{\mathrm{out}}}\right)dV + \int_{\Omega_s\setminus S}\!\left(\frac{1}{R_{\mathrm{out}}}-\frac{1}{r}\right)dV \ge 0.
+\]
+Evaluating $\int_S \frac{2\sigma_T R}{r}\,dV = 8\pi\sigma_T R\int_R^{R_{\mathrm{out}}} r\,dr = 4\pi\sigma_T R(R_{\mathrm{out}}^2-R^2)$ and dividing by $V_{\mathrm{bore}}=\frac{4}{3}\pi R^3$ yields \eqref{eq:thm4a-bound}, and inverting for $V_s=M_s/\rho_s$ yields \eqref{eq:thm4a-mass}.
+
+\textbf{Part (b).}
+\emph{Step 5.} Set $g(r)=r/R^3$ ($r\le R$) and $g(r)=1/r^2$ ($r>R$); then $\mathbf{v}=g(r)\hat{\mathbf{r}}\in W^{1,\infty}(\mathbb{R}^3;\mathbb{R}^3)$ is divergence-free on $\{r>R\}$ with $\mathbf{D}(\mathbf{v})=\operatorname{diag}(-2/r^3, 1/r^3, 1/r^3)$. Lemma~\ref{lem:cutoff} and \eqref{eq:sph-gen} give
+\[
+  \frac{1}{R^3}\int_{B_R}\frac{|\mathbf{B}|^2}{2\mu_0}\,dV + \int_{r>R}\frac{2B_r^2 - B_\theta^2 - B_\phi^2}{\mu_0 r^3}\,dV = \int_{\Omega_s}\frac{(\sigma_{\theta\theta}-\sigma_{rr})+(\sigma_{\phi\phi}-\sigma_{rr})}{r^3}\,dV.
+\]
+
+\emph{Step 6 (Exact interior--exterior multipole coupling).} On the current-free regions $B_R$ and $\{r>R\}$, $\mathbf{B}=-\nabla\Phi_{\mathrm{in}}$ and $\mathbf{B}=-\nabla\Phi_{\mathrm{out}}$ respectively, where the harmonic potentials expand in real $L^2(S^2)$-orthonormal spherical harmonics $\{Y_{\ell m}\}$ as $\Phi_{\mathrm{in}}(r,\omega)=\sum_{\ell\ge 1,|m|\le\ell}a_{\ell m}r^\ell Y_{\ell m}(\omega)$ ($r<R$) and $\Phi_{\mathrm{out}}(r,\omega)=\sum_{\ell\ge 1,|m|\le\ell}c_{\ell m}r^{-\ell-1}Y_{\ell m}(\omega)$ ($r>R$). For any radial $\eta\in C_c^\infty((0,\infty))$ with $\eta(R)=1$, testing $\nabla\cdot\mathbf{B}=0$ against $\eta(r)Y_{\ell m}(\omega)$ and integrating by parts on $\{r<R-\varepsilon\}$ and $\{r>R+\varepsilon\}$ as $\varepsilon\to 0^+$ (using $\mathbf{B}\in L^2(\mathbb{R}^3)$) enforces distributional normal-trace continuity of $B_r$ across $\partial B_R$:
+\[
+  (\ell+1)c_{\ell m} = -\ell\,a_{\ell m}\,R^{2\ell+1} \qquad \forall\,\ell\ge 1,\;|m|\le\ell.
+\]
+Evaluating the interior energy integral via $\int_{S^2}|\nabla_{S^2}Y_{\ell m}|^2\,d\Omega = \ell(\ell+1)$ gives
+\[
+  \frac{1}{R^3}\int_{B_R}\frac{|\mathbf{B}|^2}{2\mu_0}\,dV
+  = \frac{1}{2\mu_0}\sum_{\ell\ge 1,|m|\le\ell}\ell\,|a_{\ell m}|^2 R^{2\ell-2}.
+\]
+On each exterior sphere $S^2(r)$ ($r>R$), $\int_{S^2}B_r^2\,d\Omega = \sum_{\ell,m}(\ell+1)^2|c_{\ell m}|^2 r^{-2\ell-4}$ and $\int_{S^2}(B_\theta^2+B_\phi^2)\,d\Omega = \sum_{\ell,m}\ell(\ell+1)|c_{\ell m}|^2 r^{-2\ell-4}$, so $\int_{S^2(r)}(2B_r^2-B_\theta^2-B_\phi^2)\,d\Omega = \sum_{\ell,m}(\ell+1)(\ell+2)|c_{\ell m}|^2 r^{-2\ell-4}$. Integrating against $r^{-1}\,dr/\mu_0$ on $(R,\infty)$ cancels $(\ell+2)$ identically via $\int_R^\infty r^{-2\ell-5}\,dr = \frac{R^{-2\ell-4}}{2(\ell+2)}$:
+\[
+  \int_{r>R}\frac{2B_r^2 - B_\theta^2 - B_\phi^2}{\mu_0 r^3}\,dV
+  = \frac{1}{2\mu_0}\sum_{\ell\ge 1,|m|\le\ell}(\ell+1)|c_{\ell m}|^2 R^{-2\ell-4}
+  = \frac{1}{2\mu_0}\sum_{\ell\ge 1,|m|\le\ell}\frac{\ell^2}{\ell+1}|a_{\ell m}|^2 R^{2\ell-2}.
+\]
+Summing both contributions yields the exact multipole identity
+\[
+  \frac{1}{R^3}\int_{B_R}\frac{|\mathbf{B}|^2}{2\mu_0}\,dV + \int_{r>R}\frac{2B_r^2 - B_\theta^2 - B_\phi^2}{\mu_0 r^3}\,dV
+  = \frac{1}{2\mu_0}\sum_{\ell\ge 1,|m|\le\ell}\frac{\ell(2\ell+1)}{\ell+1}|a_{\ell m}|^2 R^{2\ell-2}.
+\]
+
+\emph{Step 7 (Universal dipole floor and stress bound).} Because the $\ell=1$ harmonics $Y_{1,i}=\sqrt{\frac{3}{4\pi}}x_i/r$ satisfy $\mathbf{B}(0)=-\nabla\Phi_{\mathrm{in}}(0)$ with $\sum_{|m|\le 1}|a_{1m}|^2 = \frac{4\pi}{3}|\mathbf{B}(0)|^2$ while all $\ell\ge 2$ terms are non-negative, retaining $\ell=1$ (coefficient $\frac{3}{2}$, i.e.\ $\frac{4\pi}{3}$ interior plus $\frac{2\pi}{3}$ exterior dipole) gives $\text{LHS} \ge 2\pi\frac{|\mathbf{B}(0)|^2}{2\mu_0}$. On $\Omega_s$, $(\sigma_{\theta\theta}-\sigma_{rr})+(\sigma_{\phi\phi}-\sigma_{rr}) \le 2\sigma_Y^{\mathrm{Tresca}}$, and by Frobenius Cauchy--Schwarz with $\|\operatorname{diag}(-2,1,1)\|_F=\sqrt{6}$ also $\le 2\sigma_Y^{\mathrm{vM}}$. Integrating $2\sigma_Y/r^3$ over $\{R\le r\le R_{\mathrm{out}}\}$ yields $8\pi\sigma_Y\ln(R_{\mathrm{out}}/R)$. Dividing by $2\pi$ proves \eqref{eq:thm4b-unif} for every field with currents on $\partial B_R$. (Note: \eqref{eq:thm4b-unif} equals the exact Tresca collapse pressure of a thick spherical shell under the sphere-averaged dipole magnetic traction $\bar{p}_m = \frac{1}{2}\frac{B_0^2}{2\mu_0}$; because the actual dipole shell traction $p_m(\theta)=\frac{3}{4}\frac{B_0^2}{2\mu_0}\sin^2\theta$ varies with colatitude, any exact 3D shell also carries meridional shear and achieves a strictly smaller fraction.)
+\end{proof}
+
+\begin{theorem}[Conformal-distortion classification and no-go rigidity for swirl-free axisymmetric weighted virial laws]
+\label{thm:conformal}
+Let $\mathbf{v}(\rho,z) = v_\rho(\rho,z)\hat{\boldsymbol{\rho}} + v_z(\rho,z)\hat{\mathbf{z}}$ be $C^1$ on an open set $U\subset\{\rho>0\}$. Put $\zeta = \rho+iz$, $w = v_\rho+iv_z$, and $\partial_{\bar\zeta} := \frac{1}{2}(\partial_\rho+i\partial_z)$. At every point $(\rho,z)\in U$:
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Poloidal positivity:} $-\mathbf{T}_M:\mathbf{D}(\mathbf{v})\ge 0$ for all $(B_\rho,0,B_z)\in\mathbb{R}^3$ \textbf{if and only if}
+  \begin{equation}
+  \label{eq:conformal-pol}
+    v_\rho \ge 0 \qquad\text{and}\qquad |2\partial_{\bar\zeta} w| \le \frac{v_\rho}{\rho}.
+  \end{equation}
+  \item[\textup{(b)}] \textbf{Full 3D positivity:} $-\mathbf{T}_M:\mathbf{D}(\mathbf{v})\ge 0$ for all $(B_\rho,B_\phi,B_z)\in\mathbb{R}^3$ \textbf{if and only if} \eqref{eq:conformal-pol} holds together with
+  \begin{equation}
+  \label{eq:conformal-3d}
+    \nabla\cdot\mathbf{v} \ge \frac{2v_\rho}{\rho}.
+  \end{equation}
+  \item[\textup{(c)}] \textbf{No-go rigidity and extremality:} If $\nabla\cdot\mathbf{v}=0$ and $v_\rho>0$, then the coefficient of $B_\phi^2/(2\mu_0)$ in $-\mathbf{T}_M:\mathbf{D}(\mathbf{v})$ is strictly negative ($-2v_\rho/\rho < 0$). Hence no divergence-free axisymmetric virtual velocity with $v_\rho>0$ can preserve non-negativity on $B_\phi^2$ (showing $B_\phi=0$ is structurally necessary in Theorem~\ref{thm:solenoid}(a)). Moreover, Theorem~\ref{thm:solenoid}'s exterior weight $w=1/\rho$ simultaneously saturates $\nabla\cdot\mathbf{v}=0$ and $|2\partial_{\bar\zeta}w|=v_\rho/\rho$, while Theorem~\ref{thm:spherical}'s exterior weight $w=\zeta/r$ simultaneously saturates $|2\partial_{\bar\zeta}w|=v_\rho/\rho$ and $\nabla\cdot\mathbf{v}=2v_\rho/\rho$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1.} In the cylindrical basis, $D_{\rho\rho}=\partial_\rho v_\rho$, $D_{zz}=\partial_z v_z$, $D_{\phi\phi}=v_\rho/\rho$, $D_{\rho z}=\frac{1}{2}(\partial_z v_\rho+\partial_\rho v_z)$, and $D_{\rho\phi}=D_{\phi z}=0$. Expanding $-\mathbf{T}_M:\mathbf{D}(\mathbf{v})$ decouples $B_\phi^2$ from $(B_\rho,B_z)$:
+\[
+  -\mathbf{T}_M:\mathbf{D}(\mathbf{v}) = \frac{1}{2\mu_0}\!\left[\begin{pmatrix} B_\rho & B_z \end{pmatrix} M \begin{pmatrix} B_\rho \\ B_z \end{pmatrix} + \left(\partial_\rho v_\rho + \partial_z v_z - \frac{v_\rho}{\rho}\right)B_\phi^2\right],
+\]
+where
+\[
+  M := \begin{pmatrix} \frac{v_\rho}{\rho} - (\partial_\rho v_\rho - \partial_z v_z) & -(\partial_z v_\rho + \partial_\rho v_z) \\ -(\partial_z v_\rho + \partial_\rho v_z) & \frac{v_\rho}{\rho} + (\partial_\rho v_\rho - \partial_z v_z) \end{pmatrix}.
+\]
+
+\emph{Step 2.} Since $2\partial_{\bar\zeta}w = (\partial_\rho v_\rho - \partial_z v_z) + i(\partial_z v_\rho + \partial_\rho v_z)$, the eigenvalues of $M$ are $\lambda_\pm = \frac{v_\rho}{\rho} \pm |2\partial_{\bar\zeta}w|$. Thus $M\succeq 0 \iff \lambda_-\ge 0 \iff v_\rho\ge 0$ and $|2\partial_{\bar\zeta}w|\le v_\rho/\rho$, proving (a).
+
+\emph{Step 3.} Because $\nabla\cdot\mathbf{v} = \partial_\rho v_\rho + \partial_z v_z + v_\rho/\rho$, the $B_\phi^2/(2\mu_0)$ coefficient equals $\nabla\cdot\mathbf{v} - 2v_\rho/\rho$, proving (b) and the no-go claim in (c). Direct differentiation verifies $w=1/\rho$ has $\nabla\cdot\mathbf{v}=0$ and $|2\partial_{\bar\zeta}(1/\rho)|=1/\rho^2=v_\rho/\rho$, while $w=\zeta/r$ has $\nabla\cdot\mathbf{v}=2/r=2v_\rho/\rho$ and $|2\partial_{\bar\zeta}(\zeta/r)|=|-\zeta^2/r^3|=1/r=v_\rho/\rho$.
+\end{proof}
+
+\begin{theorem}[Exact finite-strain dynamic and pulsed-magnet inertial-confinement laws]
+\label{thm:pulsed}
+Consider a self-supporting magnet with $p=0$ under magnetoquasistatic (MQS) continuum momentum balance $\nabla\cdot(\boldsymbol{\sigma}+\mathbf{T}_M) = \rho_m\mathbf{a}$ on $\mathbb{R}^3$ for $t\in[0,\tau]$, starting from rest at $t=0$, with $\mathbf{B}(\cdot,t)\in L^2(\mathbb{R}^3)$, $\boldsymbol{\sigma}(\cdot,t)\in L^1(\mathbb{R}^3;\mathrm{Sym}_3)$, and $\boldsymbol{\sigma}(\cdot,t)=\mathbf{0}$ outside the bounded current structural configuration $\Omega_s(t)$.
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Exact finite-strain spherical pulsed law (zero small-strain approximation).} Let $\mathbf{x}=\boldsymbol{\chi}(\mathbf{X},t)$ be a $C^2$ motion from a bounded reference configuration $\Omega_0$ with density $\rho_{m,0} \ge 0$ ($\rho_m\,dV = \rho_{m,0}\,dV_0$, $\dot{\boldsymbol{\chi}}(\mathbf{X},0)=\mathbf{0}$) such that $\Omega_s(t)=\boldsymbol{\chi}(\Omega_0,t)\subset\mathbb{R}^3\setminus B_R$ for $t\in[0,\tau]$. Writing $r(\mathbf{X},t):=|\boldsymbol{\chi}(\mathbf{X},t)|$,
+  \begin{equation}
+  \label{eq:thm6a}
+  \begin{aligned}
+    &\frac{2}{\tau^2}\int_0^\tau(\tau-t)\!\left[\left\langle\frac{|\mathbf{B}|^2}{2\mu_0}\right\rangle_{B_R} + \frac{1}{V_{\mathrm{bore}}}\int_{\mathbb{R}^3\setminus B_R}\frac{R}{r}\frac{B_r^2}{\mu_0}\,dV\right]dt\\
+    &\qquad \le \frac{2}{\tau^2}\int_0^\tau(\tau-t)\!\left(\frac{R}{V_{\mathrm{bore}}}\int_{\Omega_s(t)}\frac{\sigma_{\theta\theta}+\sigma_{\phi\phi}}{r}\,dV\right)dt
+    + \frac{2R}{\tau^2 V_{\mathrm{bore}}}\int_{\Omega_0}\rho_{m,0}\bigl(r(\mathbf{X},\tau)-r(\mathbf{X},0)\bigr)\,dV_0.
+  \end{aligned}
+  \end{equation}
+  \item[\textup{(b)}] \textbf{Small-strain cylindrical Tresca pulsed law.} Under linearized elastodynamics $\nabla\cdot(\boldsymbol{\sigma}+\mathbf{T}_M)=\rho_m\ddot{\mathbf{u}}$ on a fixed bounded domain $\Omega_s\subset\{R_{\mathrm{in}}\le\rho\le R_{\mathrm{out}},\;|z|\le L/2\}$ ($R_{\mathrm{out}}\ge R_{\mathrm{in}}>0$, $L>0$) with uniform Tresca yield strength $\sigma_Y^{\mathrm{Tresca}}\ge 0$, uniform density $\rho_m\ge 0$, $\mathbf{u}(\cdot,0)=\dot{\mathbf{u}}(\cdot,0)=\mathbf{0}$, $B_\phi=0$ on $\{\rho>R_{\mathrm{in}}\}$, and final radial hoop strain $u_\rho(\mathbf{x},\tau)/\rho \le \varepsilon_{\max}$ with $\varepsilon_{\max}\ge 0$,
+  \begin{equation}
+  \label{eq:thm6b}
+    \frac{2}{\tau^2}\int_0^\tau(\tau-t)\!\left(\frac{1}{L}\int_{-\infty}^\infty\left\langle\frac{B_z^2}{2\mu_0}\right\rangle_{\rho<R_{\mathrm{in}}}\!dz\right)dt
+    \le \sigma_Y^{\mathrm{Tresca}}\ln\!\left(\frac{R_{\mathrm{out}}}{R_{\mathrm{in}}}\right) + \frac{\rho_m\,\varepsilon_{\max}\,(R_{\mathrm{out}}^2 - R_{\mathrm{in}}^2)}{\tau^2},
+  \end{equation}
+  defining (for $\sigma_Y^{\mathrm{Tresca}}>0$ and $R_{\mathrm{out}}>R_{\mathrm{in}}$) the exact static-to-inertial crossover time $\tau_{\mathrm{inertia}} := \sqrt{\frac{\rho_m\varepsilon_{\max}(R_{\mathrm{out}}^2-R_{\mathrm{in}}^2)}{\sigma_Y^{\mathrm{Tresca}}\ln(R_{\mathrm{out}}/R_{\mathrm{in}})}}$. (For heterogeneous or voided windings of total structural mass $M_s=\int_{\Omega_s}\rho_m\,dV$, the inertial term generalizes directly to $\frac{\varepsilon_{\max} M_s}{\pi L\tau^2}$, which holds for any $\varepsilon_{\max}\in\mathbb{R}$.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (Instantaneous balance).} At each $t\in[0,\tau]$, pairing $\nabla\cdot(\boldsymbol{\sigma}+\mathbf{T}_M)=\rho_m\mathbf{a}$ with $\mathbf{v}_{\mathrm{sph}}$ (via Lemma~\ref{lem:cutoff} with compactly supported body force $-\rho_m\mathbf{a}$ on $\Omega_s(t)$) and pulling back to $\Omega_0$ via mass conservation $\rho_m\,dV = \rho_{m,0}\,dV_0$ gives
+\[
+  -\int_{\mathbb{R}^3}\mathbf{T}_M:\mathbf{D}(\mathbf{v}_{\mathrm{sph}})\,dV = \int_{\Omega_s(t)}\frac{\sigma_{\theta\theta}+\sigma_{\phi\phi}}{r}\,dV + \int_{\Omega_0}\rho_{m,0}(\mathbf{X})\,\bigl(\mathbf{a}(\mathbf{X},t)\cdot\hat{\mathbf{r}}(\boldsymbol{\chi}(\mathbf{X},t))\bigr)\,dV_0.
+\]
+
+\emph{Step 2 (Coordinate-free favorable centrifugal inequality).} Differentiating $r(\mathbf{X},t)=|\boldsymbol{\chi}(\mathbf{X},t)|\ge R>0$ twice in $t$ yields $\dot{r}=\hat{\mathbf{r}}\cdot\dot{\boldsymbol{\chi}}$ and, by Cauchy--Schwarz,
+\[
+  \ddot{r} = \hat{\mathbf{r}}\cdot\ddot{\boldsymbol{\chi}} + \frac{|\dot{\boldsymbol{\chi}}|^2 - (\hat{\mathbf{r}}\cdot\dot{\boldsymbol{\chi}})^2}{r} \ge \mathbf{a}\cdot\hat{\mathbf{r}}
+\]
+(with no spherical-coordinate polar singularities; the same identity gives $\mathbf{a}\cdot\hat{\boldsymbol{\rho}}\le\ddot{\rho}$ for cylindrical $\mathbf{v}=\hat{\boldsymbol{\rho}}$).
+
+\emph{Step 3 (Double time integration).} Substituting $\mathbf{a}\cdot\hat{\mathbf{r}}\le\ddot{r}$, applying $\int_0^\tau dt_1\int_0^{t_1}dt_2(\cdot) = \int_0^\tau(\tau-t)(\cdot)\,dt$ with $\dot{r}(\mathbf{X},0)=0$, and multiplying by $2R/(\tau^2 V_{\mathrm{bore}})$ yields \eqref{eq:thm6a}.
+
+\emph{Step 4 (Part (b) and MQS domain).} Pairing linearized elastodynamics $\nabla\cdot(\boldsymbol{\sigma}+\mathbf{T}_M)=\rho_m\ddot{\mathbf{u}}$ with $\mathbf{v}_{\mathrm{cyl}}$ gives $2\pi\int_{-\infty}^\infty\langle B_z^2/(2\mu_0)\rangle_{\rho<R_{\mathrm{in}}}\,dz \le \int_{\Omega_s}\frac{\sigma_{\phi\phi}-\sigma_{\rho\rho}}{\rho^2}\,dV + \frac{d^2}{dt^2}\int_{\Omega_s}\rho_m\frac{u_\rho}{\rho}\,dV$. Applying $\frac{2}{\tau^2}\int_0^\tau(\tau-t)(\cdot)\,dt$, dividing by $2\pi L$, and bounding $\int_{\Omega_s}\rho_m(u_\rho/\rho)\,dV \le \rho_m\varepsilon_{\max}\cdot\pi L(R_{\mathrm{out}}^2-R_{\mathrm{in}}^2)$ gives \eqref{eq:thm6b}. (Unlike Part~(a), which uses $\mathbf{v}_{\mathrm{sph}}=\hat{\mathbf{r}}$ and holds in exact finite strain via $a_r \le \ddot{r}$, Part~(b) uses $\mathbf{v}_{\mathrm{cyl}}=\hat{\boldsymbol{\rho}}/\rho$ and requires small-strain linearized elastodynamics because in finite strain $\frac{d^2}{dt^2}(\ln\rho) = \ddot{\rho}/\rho - (\dot{\rho}/\rho)^2$ carries an unfavorable sign on $-(\dot{\rho}/\rho)^2$.) In full Maxwell electrodynamics in non-polarizable ($\mathbf{P}=\mathbf{0}$) media, $\nabla\cdot(\boldsymbol{\sigma}+\mathbf{T}_M+\mathbf{T}_E)=\rho_m\mathbf{a}+\varepsilon_0\partial_t(\mathbf{E}\times\mathbf{B})$, where the electric Maxwell stress $-\mathbf{T}_E:\mathbf{D}(\mathbf{v}_{\mathrm{sph}})\ge 0$ has the same favorable sign while Poynting momentum $\varepsilon_0\partial_t(\mathbf{E}\times\mathbf{B})$ contributes only an $O((R_{\mathrm{out}}/c\tau)^2)\lesssim 10^{-7}$ correction for terrestrial pulsed magnets.
+\end{proof}
+
+\begin{theorem}[Magnetar crustal breaking laws: potential-stratified deviatoric virial and exact axisymmetric twist torque]
+\label{thm:magnetar}
+Consider a self-gravitating neutron star occupying $B_{R_*}$ with fluid core ($r<R_c$, $\boldsymbol{\tau}_{\mathrm{el}}\equiv\mathbf{0}$), solid crust $\Omega_{\mathrm{crust}}=\{R_c\le r\le R_*\}$ carrying traceless elastic stress $\boldsymbol{\tau}_{\mathrm{el}}$ obeying the von Mises breaking criterion $\tau_{\mathrm{el}}:=\sqrt{\frac{1}{2}\boldsymbol{\tau}_{\mathrm{el}}:\boldsymbol{\tau}_{\mathrm{el}}}\le\tau_{\max}$ (so $\sigma_{\mathrm{vM}}=\sqrt{3}\,\tau_{\mathrm{el}}\le\sqrt{3}\,\tau_{\max}$), and weak equilibrium
+\begin{equation}
+\label{eq:magnetar-eq}
+  \nabla\cdot\bigl(-p\mathbf{I} + \boldsymbol{\tau}_{\mathrm{el}} + \mathbf{T}_M\bigr) - \rho_m\nabla\Phi = \mathbf{0} \quad \text{in }\mathcal{D}'(\mathbb{R}^3),
+\end{equation}
+where $\rho_m\in L^\infty(\mathbb{R}^3)$ is supported in $B_{R_*}$, $p\in L^1(\mathbb{R}^3)$, $\mathbf{B}\in L^2(\mathbb{R}^3)$, and $\Phi$ is the Newtonian self-gravitational potential vanishing at infinity ($\Phi(\mathbf{x}) := -G\int_{B_{R_*}}\rho_m(\mathbf{y})|\mathbf{x}-\mathbf{y}|^{-1}\,dV_y$, so $\Delta\Phi = 4\pi G\rho_m$, $\Phi(\mathbf{x})\to 0$ as $|\mathbf{x}|\to\infty$, $|\nabla\Phi(\mathbf{x})|=O(|\mathbf{x}|^{-2})$, and $\Phi\in W^{2,p}_{\mathrm{loc}}(\mathbb{R}^3)$ for all $1<p<\infty$).
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Potential-stratified crustal deviatoric law.} If the density is stratified on $\Phi$ with a spherical equipotential surface---namely $\rho_m(\mathbf{x})=\bar{\rho}(\Phi(\mathbf{x}))$ for a bounded measurable $\bar{\rho}$ vanishing for $\Phi > \Phi_{\mathrm{surf}}$, with $\Phi\le\Phi_{\mathrm{surf}}$ inside $B_{R_*}$ and $\Phi>\Phi_{\mathrm{surf}}$ outside (note that this stronger condition suppresses $O(B^2)$ magnetic quadrupole distortion of the star, whereas an ordinary $p=p(\rho_m)$ barotropic fluid star with magnetic distortion is governed by Part~(c))---then for every unit axis $\hat{\mathbf{n}}\in S^2$,
+  \begin{equation}
+  \label{eq:thm7a}
+    \left|\int_{\mathbb{R}^3}\frac{|\mathbf{B}_\perp|^2 - 2 B_\parallel^2}{\mu_0}\,dV\right| \le 2\sqrt{3}\,\tau_{\max}\,V_{\mathrm{crust}}.
+  \end{equation}
+  In particular, any crust-confined toroidal field ($\operatorname{supp}B_\phi\subset\Omega_{\mathrm{crust}}$, $B_\rho=B_z=0$) obeys $E_{\mathrm{mag}}^{\mathrm{tor}} \le \sqrt{3}\,\tau_{\max} V_{\mathrm{crust}}$ ($B_{\phi,\mathrm{rms}}\le\sqrt{2\sqrt{3}\,\mu_0\tau_{\max}} \le 2.09\times 10^{15}\;\mathrm{G}$ at $\tau_{\max}=10^{28}\;\mathrm{Pa}$). For a purely poloidal ($B_\phi=0$) potential-stratified crust-supported exterior dipole ($B_r = 2 B_{\mathrm{eq}}(R_*/r)^3\cos\theta$, $B_\theta = B_{\mathrm{eq}}(R_*/r)^3\sin\theta$ on $r>R_*$), if the interior poloidal field contributes non-negatively to $2E_z - E_\rho$, then
+  \begin{equation}
+  \label{eq:thm7a-dipole}
+    B_{\mathrm{eq}} \le \sqrt{5\sqrt{3}\,\bigl(1-(R_c/R_*)^3\bigr)\,\mu_0\tau_{\max}},
+  \end{equation}
+  which evaluates to $1.717\times 10^{15}\;\mathrm{G} \le 1.72\times 10^{15}\;\mathrm{G}$ at $R_c/R_* = 0.9$ and $\tau_{\max}=10^{28}\;\mathrm{Pa}$. Consequently, at these benchmark crustal parameters ($R_c/R_*=0.9$, $\tau_{\max}=10^{28}\;\mathrm{Pa}$), a magnetar with $B_{\mathrm{eq}} > 1.72\times 10^{15}\;\mathrm{G}$ (such as SGR~1806--20 at $B_{\mathrm{eq}}\approx 2.0\times 10^{15}\;\mathrm{G}$) must rely on at least one of three channels: (i) an internal toroidal field $B_\phi \neq 0$ offsetting the poloidal deviatoric moment, (ii) a radially dominated interior poloidal field with $E_\rho^{\mathrm{int}} > 2E_z^{\mathrm{int}}$ (violating $2E_z^{\mathrm{int}}\ge E_\rho^{\mathrm{int}}$), or (iii) gravitational quadrupole support from core or crust density distortion (Part~(c)).
+  \item[\textup{(b)}] \textbf{Exact axisymmetric twist law (no stratification assumption).} Without any potential-stratification or barotropic assumption, for a spherical crustal annulus $\Omega_{\mathrm{crust}}=\{R_c\le r\le R_*\}$ ($S^2(r)\subset\Omega_{\mathrm{crust}}$ for $r\in(R_c,R_*)$) under axisymmetric $\Phi(r,\theta)$ ($\partial_\phi\Phi = 0$), arbitrary axisymmetric steady rotation $\rho_m\Omega(\rho,z)^2\rho\hat{\boldsymbol{\rho}}$, and arbitrary stable stratification, for a.e.\ $r\in(R_c, R_*)$,
+  \begin{equation}
+  \label{eq:thm7b}
+    \int_{S^2(r)}\frac{B_r B_\phi}{\mu_0}\sin\theta\,d\Omega = -\int_{S^2(r)}\tau_{r\phi}\sin\theta\,d\Omega \implies \left|\int_{S^2(r)}\frac{B_r B_\phi}{\mu_0}\sin\theta\,d\Omega\right| \le \pi^2\,\tau_{\max}.
+  \end{equation}
+  \item[\textup{(c)}] \textbf{Exact general self-gravity quadrupole correction.} Without potential stratification or axisymmetry, writing $\mathbf{g}:=-\nabla\Phi$ and $\mathbf{T}_G := -\frac{1}{4\pi G}(\mathbf{g}\otimes\mathbf{g}-\frac{1}{2}|\mathbf{g}|^2\mathbf{I})$ yields the exact balance
+  \begin{equation}
+  \label{eq:thm7c}
+    \int_{\mathbb{R}^3}\frac{|\mathbf{B}_\perp|^2 - 2 B_\parallel^2}{\mu_0}\,dV - \int_{\mathbb{R}^3}\frac{|\mathbf{g}_\perp|^2 - 2 g_\parallel^2}{4\pi G}\,dV = \int_{\Omega_{\mathrm{crust}}} 3\,\hat{\mathbf{n}}^T\boldsymbol{\tau}_{\mathrm{el}}\hat{\mathbf{n}}\,dV,
+  \end{equation}
+  whose gravitational quadrupole term vanishes identically for spherical $\mathbf{g}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (Part (a): Exact elimination of $p$ and potential-stratified self-gravity, permitting density jumps, plus exterior dipole bound).} Define $\Psi(s) := -\int_s^{\Phi_{\mathrm{surf}}}\bar{\rho}(u)\,du$ for $s\le\Phi_{\mathrm{surf}}$ and $\Psi(s):=0$ for $s>\Phi_{\mathrm{surf}}$. Then $\Psi$ is Lipschitz on $\mathbb{R}$, so $\Psi\circ\Phi$ is Lipschitz, compactly supported in $\overline{B_{R_*}}$, and satisfies $\nabla(\Psi\circ\Phi) = \bar{\rho}(\Phi)\nabla\Phi = \rho_m\nabla\Phi$ a.e. Equation~\eqref{eq:magnetar-eq} therefore becomes $\nabla\cdot(-(p+\Psi\circ\Phi)\mathbf{I}+\boldsymbol{\tau}_{\mathrm{el}}+\mathbf{T}_M)=\mathbf{0}$. Applying Theorem~\ref{thm:deviatoric} with globally divergence-free $\mathbf{v}_{\mathrm{dev}}$ (noting that Lemma~\ref{lem:cutoff} and Theorem~\ref{thm:deviatoric} require only $p_{\mathrm{eff}} := p+\Psi\circ\Phi\in L^1(\mathbb{R}^3)$ with no sign assumption $p_{\mathrm{eff}}\ge 0$, since $\nabla\cdot\mathbf{v}_{\mathrm{dev}}\equiv 0$ eliminates any signed $L^1$ scalar pressure identically throughout both core and crust!) and $\sigma_Y^{\mathrm{vM}}=\sqrt{3}\,\tau_{\max}$ gives \eqref{eq:thm7a}. For the purely poloidal exterior dipole ($B_r = 2B_{\mathrm{eq}}(R_*/r)^3\cos\theta$, $B_\theta = B_{\mathrm{eq}}(R_*/r)^3\sin\theta$ on $r>R_*$), we have $B_z = B_{\mathrm{eq}}(R_*/r)^3(3\cos^2\theta-1)$ and $B_\rho = 3 B_{\mathrm{eq}}(R_*/r)^3\sin\theta\cos\theta$, so setting $u=\cos\theta$,
+\[
+  \int_{r>R_*}\frac{2B_z^2 - B_\rho^2}{\mu_0}\,dV
+  = \frac{2\pi B_{\mathrm{eq}}^2 R_*^6}{\mu_0}\left(\int_{R_*}^\infty r^{-4}\,dr\right)\int_{-1}^1\bigl(27u^4 - 21u^2 + 2\bigr)\,du
+  = \frac{8\pi}{15}\frac{B_{\mathrm{eq}}^2 R_*^3}{\mu_0}.
+\]
+When $\int_{r<R_*}(2B_z^2-B_\rho^2)/\mu_0\,dV \ge 0$ and $B_\phi=0$, combining this exact exterior integral with \eqref{eq:thm7a} and $V_{\mathrm{crust}} = \frac{4\pi}{3}R_*^3(1-(R_c/R_*)^3)$ yields $\frac{8\pi}{15}B_{\mathrm{eq}}^2 R_*^3/\mu_0 \le \frac{8\pi\sqrt{3}}{3}\tau_{\max}R_*^3(1-(R_c/R_*)^3)$, proving \eqref{eq:thm7a-dipole}.
+
+\emph{Step 2 (Part (b): Purely azimuthal twist field).} For any $\psi\in C_c^\infty((R_c, R_*))$, set $\omega(r):=\int_{R_c}^r \psi(s)\,ds$ (so $\omega\equiv 0$ on $[0,R_c]$ and $\omega$ is constant on $[R_*,\infty)$) and $\mathbf{v}_\omega(\mathbf{x}) := \omega(r)\,r\sin\theta\,\hat{\boldsymbol{\phi}} = \omega(r)(-y,x,0)$. Then $\nabla\cdot\mathbf{v}_\omega\equiv 0$ everywhere, $\mathbf{v}_\omega\cdot\nabla\Phi = \omega(r)\partial_\phi\Phi\equiv 0$ identically, and $\mathbf{v}_\omega\cdot(\rho_m\Omega(\rho,z)^2\rho\hat{\boldsymbol{\rho}}) \equiv 0$ identically (eliminating axisymmetric centrifugal forces as well as $p$ and $\Phi$). Moreover, $|\mathbf{v}_\omega(\mathbf{x})|\le \|\omega\|_{L^\infty}|\mathbf{x}|$, and the only non-zero entries of $\mathbf{D}(\mathbf{v}_\omega)$ are $D_{r\phi}=D_{\phi r}=\frac{1}{2}\psi(r)\,r\sin\theta$. Lemma~\ref{lem:cutoff} yields
+\[
+  \int_{R_c}^{R_*}\psi(r)\,r^3\!\left(\int_{S^2(r)}\!\left(\tau_{r\phi} + \frac{B_r B_\phi}{\mu_0}\right)\sin\theta\,d\Omega\right)dr = 0 \qquad \forall\,\psi\in C_c^\infty((R_c,R_*)).
+\]
+By the fundamental lemma of the calculus of variations, $\int_{S^2(r)}(\tau_{r\phi}+B_r B_\phi/\mu_0)\sin\theta\,d\Omega = 0$ for a.e.\ $r\in(R_c,R_*)$. Because $\tau_{\mathrm{el}}^2 = \frac{1}{2}\sum_{i,j}\tau_{ij}^2 \ge \tau_{r\phi}^2$, we have $|\tau_{r\phi}|\le\tau_{\max}$, and $\int_{S^2}\sin\theta\,d\Omega = 2\pi\int_0^\pi\sin^2\theta\,d\theta = \pi^2$, proving \eqref{eq:thm7b}.
+
+\emph{Step 3 (Part (c): Exact gravitational Maxwell tensor).} Because $\Phi$ is the Newtonian potential of $\rho_m\in L^\infty_c(B_{R_*})$, we have $\Phi\in W^{2,p}_{\mathrm{loc}}(\mathbb{R}^3)$ for every $1<p<\infty$ with $\nabla\cdot\mathbf{g}=-4\pi G\rho_m$ and $\nabla\times\mathbf{g}=\mathbf{0}$, so $\nabla\cdot\mathbf{T}_G = -\frac{1}{4\pi G}(\nabla\cdot\mathbf{g})\mathbf{g} = -\rho_m\nabla\Phi$ in $\mathcal{D}'(\mathbb{R}^3)$. Moreover, $|\mathbf{g}(\mathbf{x})|=O(|\mathbf{x}|^{-2})$ as $|\mathbf{x}|\to\infty$ ensures $\mathbf{T}_G\in L^1(\mathbb{R}^3;\mathrm{Sym}_3)$, and Lemma~\ref{lem:cutoff} applied to $\mathbf{S} = -p\mathbf{I}+\boldsymbol{\tau}_{\mathrm{el}}+\mathbf{T}_M+\mathbf{T}_G$ with $\mathbf{v}_{\mathrm{dev}}$ gives \eqref{eq:thm7c}.
+\end{proof}
+
+\begin{remark}[Ferromagnetic inserts ($\mathbf{M}\neq\mathbf{0}$)]
+\label{rem:ferro}
+High-field conductors and structural materials above $\sim 2.5\;\mathrm{T}$ (Cu, CuNb, CuAg, NbTi, $\mathrm{Nb}_3\mathrm{Sn}$, REBCO, Bi-2212, 316LN, Nitronic, Inconel, Hastelloy, Zylon, CFRP) are non-magnetic ($\mathbf{M}=\mathbf{0}$). If a bounded ferromagnetic insert $\Omega_{\mathrm{ferro}}\subset\Omega_s$ carries magnetization $|\mathbf{M}|\le M_{\mathrm{sat}}$, the momentum flux in vacuum outside $\Omega_s$ remains $\mathbf{T}_M$, while inside $\Omega_{\mathrm{ferro}}$ writing $\mathbf{H}=\mathbf{B}/\mu_0-\mathbf{M}$ shifts the stress balance by the bounded material term $\Delta\mathbf{T}=\mathbf{B}\otimes\mathbf{M}-\mathbf{M}\cdot(\mathbf{B}-\frac{1}{2}\mu_0\mathbf{M})\mathbf{I}$, whose deviatoric norm is $O(M_{\mathrm{sat}}|\mathbf{B}|)$ (equivalently $(\mu_0 M_{\mathrm{sat}})|\mathbf{B}|/\mu_0$, with units of pressure). Since all room-temperature ferromagnets saturate at $\mu_0 M_{\mathrm{sat}} \le 2.45\;\mathrm{T}$ (FeCo Permendur; cryogenic Ho and Dy pole pieces reach $3.7\text{--}3.9\;\mathrm{T}$), this correction is strictly bounded and subdominant in high-field magnets above $\sim 15\;\mathrm{T}$.
+\end{remark}
+
+
+\section{Direct Three-Dimensional Simulations and Audit of Real Magnets}\label{sec:data}
+We test Theorems~\ref{thm:solenoid}--\ref{thm:spherical}, \ref{thm:pulsed}(b), \ref{thm:magnetar}(a), and Corollary~\ref{cor:tokamak-solenoid} in two complementary ways: (i) five direct three-dimensional electromagnetic, elastoplastic, and elastodynamic numerical suites verifying exact integral identities, sharpness, and saturation without surrogates; and (ii) a primary-source audit of sixteen real laboratory, fusion, accelerator, pulsed, and astrophysical magnetic systems spanning over twenty-one orders of magnitude in magnetic pressure.
+
+\subsection{Direct Three-Dimensional Verification and Elastoplastic Sharpness}\label{sec:numerics}
+
+All five numerical suites execute deterministically in 64-bit floating-point arithmetic with zero violations across every tested geometry and regime:
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+  \item \textbf{Finite-length 3D solenoids (Theorems~\ref{thm:solenoid}, \ref{thm:unified}, and \ref{thm:deviatoric}).}
+  Using exact Derby--Olbert / Bulirsch elliptic-integral Biot--Savart quadrature with explicit radial singularity splitting at $a=\rho$ and algebraically compactified infinite exterior integrals (zero domain truncation), we evaluate twenty finite-length uniform-$J_\phi$ solenoids spanning $\alpha = R_{\mathrm{out}}/R_{\mathrm{in}} \in \{1.2, 1.5, 2.0, 4.0\}$ and $L/R_{\mathrm{in}} \in \{0.5, 1.0, 2.0, 5.0, 10.0\}$, plus a seven-point thin-shell sweep ($\alpha \in \{1.02, 1.05, 1.1, 1.2, 1.5, 2.0, 4.0\}$ at $L/R_{\mathrm{in}}=20$), evaluating the mechanical right-hand side via the exact volume Lorentz virial $\int_{\Omega_s}\bv\cdot(\bJ\times\bB)\,dV$. Across all twenty main solenoids, the exact weighted-virial identity~\eqref{eq:thm1-id} holds to relative error at most $4.71\times 10^{-6}$ (best $3.71\times 10^{-9}$) and the deviatoric global energy identity~\eqref{eq:thm3-id} holds to at most $2.81\times 10^{-5}$ (best $2.02\times 10^{-9}$; thin-shell sweep at most $3.22\times 10^{-4}$). Crucially, the exterior radial fringing term $+B_\rho^2/(\mu_0\rho^2)$ accounts for $1.9\%$ to $35.9\%$ of the left-hand side of~\eqref{eq:thm1-id}, quantitatively demonstrating that finite-length field bowing tightens the bound. All twenty-seven solenoids satisfy the Bessel central-field inequality~\eqref{eq:bessel-ineq} with zero violations; even a simple uniform short coil ($\alpha=1.2$, $L/R_{\mathrm{in}}=0.5$) sits within $4.1\%$ of the universal constant $C_{\mathrm{cyl}}$ (ratio $1.0404$). Optimizing $\lambda$ in Theorem~\ref{thm:unified} improves on the classical one-dimensional logarithmic ceiling by up to $1.479\times$ at $\alpha=1.02, L/R_{\mathrm{in}}=20$, converging smoothly to the theoretical $3/2$ thin-shell asymptote.
+
+  \item \textbf{Direct elastoplastic limit-analysis and the $\alpha_* \approx 1.8743$ phase transition (Corollary~\ref{cor:tokamak-solenoid}).}
+  To prove tightness constructively, we solve exact conservative staggered finite-volume force-balance linear programs enforcing 28-facet Tresca constraints and recomputing exact post-solve eigenvalues $\sigma_1-\sigma_3$ in every cell: (a) fully traction-free $18\times 18$ Biot--Savart solenoid LPs across sixteen finite geometries (equilibrium residual at most $1.7\times 10^{-10}$, median $1.8\times 10^{-13}$), where zero violations occur and the optimal Theorem~\ref{thm:unified} lower bound reaches $84.0\%\text{--}97.8\%$ of the discretized elastoplastic collapse stress; and (b) a ten-point $20\times 20$ thick-cylinder sweep across $\alpha \in [1.1, 3.2]$ with prescribed uniform inner-bore magnetic pressure and net axial pinch traction (equilibrium residual at most $2.0\times 10^{-13}$). Across the ten-point sweep (Figure~\ref{fig:solenoid}(a)), the directly computed collapse pressure tracks the exact long-solenoid curve $\sigma_Y^{\mathrm{Tresca}}\ln r_c(\alpha)$ in Regime~II ($1 < \alpha < \alpha_* = 1.874263\ldots$) and $\sigma_Y^{\mathrm{Tresca}}\ln\alpha$ in Regime~I ($\alpha \ge \alpha_*$) within $95.2\%\text{--}98.7\%$ across both regimes, corroborating Corollary~\ref{cor:tokamak-solenoid}(b)'s proof that the classical logarithmic bound is strictly unattainable below $\alpha_*$ in the long-solenoid limit.
+
+  \item \textbf{Smooth volumetric 3D non-axisymmetric fields and 18-coil Princeton D-TF tokamaks (Theorems~\ref{thm:unified}--\ref{thm:spherical}).}
+  For $C^4$ compactly supported three-dimensional vector potentials differentiated exactly in 64-bit automatic differentiation ($\nabla\cdot\bB\equiv 0$, $\nabla\cdot\bJ\equiv 0$), an 18-fold azimuthally rippled torus satisfies Theorem~\ref{thm:unified} to relative error at most $4.40\times 10^{-12}$ and Theorem~\ref{thm:deviatoric} to at most $6.62\times 10^{-12}$; a strongly non-axisymmetric helical coil around a clear spherical bore $B_R$ (with $67.8\%$ of its magnetic energy in $B_\phi$) satisfies Theorem~\ref{thm:spherical}(a) to at most $6.01\times 10^{-14}$ with harmonic bore ratio $1.0250 \ge 1$. For discrete 18-coil extruded constant-cross-section Princeton D-shaped toroidal-field assemblies (radial build $d_{\mathrm{shell}} = 0.08(R_2-R_1)$, toroidal leg width $w_\phi = 0.28\cdot 2\pi R_1/18$) modeled via exact three-dimensional Biot--Savart with identical coil-volume quadrature on both sides of~\eqref{eq:thm2-id} (evaluating the Lorentz virial $\int_{\Omega_s}\bv_\lambda\cdot(\bJ\times\bB)\,dV$ directly; Figure~\ref{fig:tokamak}(a)), optimizing $\lambda$ in Theorem~\ref{thm:unified} improves the Tresca ceiling by $+5.1\%$ (ITER-like, $R_1=2.8\text{ m}$, $R_2=10.6\text{ m}$, exact $+5.05\%$) and $+5.1\%$ (SPARC-like, $R_1=1.13\text{ m}$, $R_2=2.65\text{ m}$, exact $+5.07\%$), and improves the von Mises ceiling by $+15.9\%$ ($+15.86\%$) and $+17.0\%$ ($+16.97\%$) over pure radial $\lambda=0$, capturing the shared wedging--bursting yield budget.
+
+  \item \textbf{Physical realizability of the Bessel constant $C_{\mathrm{cyl}}$ (Theorem~\ref{thm:solenoid}(b)).}
+  Evaluating sharp-boxcar finite-length truncations $[-Z_{\mathrm{cut}}, Z_{\mathrm{cut}}]$ of the smooth analytic current sheet $K_\phi(z)$ supported on a strictly separated cylinder $R_s = 1.15\,R_{\mathrm{in}}$ (Figure~\ref{fig:solenoid}(b)), the bore-integral ratio $\int_{-\infty}^{\infty}\langle B_z^2\rangle_{\rho<R_{\mathrm{in}}}\,dz / (R_{\mathrm{in}} B_z(\mathbf{0})^2)$ decreases strictly monotonically across all seven tested cutoffs from $1.0509\,C_{\mathrm{cyl}}$ at $Z_{\mathrm{cut}}=0.5\,R_{\mathrm{in}}$ to $1.000005\,C_{\mathrm{cyl}}$ at $Z_{\mathrm{cut}}=8.0\,R_{\mathrm{in}}$ (within $0.0005\%$, i.e.\ $<5\text{ ppm}$, of $C_{\mathrm{cyl}} = 1.730638\ldots$, with zero violations).
+
+  \item \textbf{Elastodynamic pulsed-magnet crossover (Theorem~\ref{thm:pulsed}(b)).}
+  Symplectic-Euler integration of twelve concentric reversible Tresca-clipped nonlinear-elastic cylindrical shells (elastic radial stress with hoop shear $|\sigma_{\phi\phi}-\sigma_{\rho\rho}|$ clipped instantaneously at $\sigma_Y$ and zero plastic-strain history; driven by a half-sine bore-pressure pulse $P_B(t)=P_{\mathrm{peak}}\sin^2(\pi t/\tau)$; $R_{\mathrm{in}}=10\text{ mm}$, $R_{\mathrm{out}}=50\text{ mm}$, $\rho_m=8900\text{ kg/m}^3$, $\sigma_Y=1000\text{ MPa}$, $E=150\text{ GPa}$, $\nu=0.3$, peak hoop strain $\varepsilon_{\max}=0.02$, static ceiling $1609.4\text{ MPa}$, inertial crossover $\tau_{\mathrm{inertia}}=16.29\,\mu\text{s}$) across fifteen pulse durations $\tau \in [1\,\mu\text{s}, 2\text{ ms}]$ (Figure~\ref{fig:sph_pulsed}(b)) exhibits zero violations of~\eqref{eq:thm6b} across both the quasi-static plateau ($\tau\gg\tau_{\mathrm{inertia}}$, peak field $57.4\text{ T}$, weighted pressure $\overline{P}_B$ reaching $40.8\%$ of the Theorem~\ref{thm:pulsed}(b) ceiling) and the inertial regime ($\tau=1\,\mu\text{s}$, peak field $277.9\text{ T}$, $19.1\times$ static pressure, $\overline{P}_B$ reaching $3.6\%$ of the Theorem~\ref{thm:pulsed}(b) ceiling). Because the half-sine pulse shape and elastic wave dispersion keep $\overline{P}_B$ well below the bound, this sweep provides a zero-violation consistency test across the inertial crossover rather than a saturation proof.
+\end{enumerate}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig2_tokamak_deviatoric.pdf}
+\caption{Left: Joint radial--axial optimization over $\lambda R_1^2$ (Theorem~\ref{thm:unified}) for 18-coil extruded constant-cross-section Princeton D-TF ITER-like and SPARC-like tokamaks, showing $+15.9\%$ and $+17.0\%$ von Mises ($+5.1\%$ and $+5.1\%$ Tresca) tightening over pure radial $\lambda=0$ as inboard wedging and vertical bursting share one yield budget. Right: Stored-energy utilization of eight large-scale superconducting magnets under the asymptotic deviatoric global energy estimates of Theorem~\ref{thm:deviatoric} ($E_{\mathrm{mag}}\le\tfrac{1}{2}\sigma_Y V_s$ as $E_\perp/E_{\mathrm{mag}}\to 0$ for axial solenoids; $\sigma_Y V_s$ as $E_\parallel/E_{\mathrm{mag}}\to 0$ for toroids and dipoles) compared against the $3\times\text{--}6\times$ looser classical Parker--Levy 3D Rankine bound $3\sigma_T V_s$.}
+\label{fig:tokamak}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig3_spherical_cubic_pulsed.pdf}
+\caption{Left: High-field cubic structural mass lower bound $M_s \propto |\bB(\mathbf{0})|^3$ ($P_B\gg 3\sigma_T$) from Theorem~\ref{thm:spherical}(a) under Rankine tensile strength $\sigma_T$ (valid for arbitrary 3D windings with $B_\phi\neq 0$, including force-free helical coils) compared against Parker--Levy's $B_0^2$ scaling, with an inset reporting Section~\ref{sec:numerics} (item~3)'s smooth volumetric non-axisymmetric helical-sphere verification ($67.8\%$ azimuthal energy, relative error $\le 6.01\times 10^{-14}$). Right: Direct 12-shell symplectic-Euler sweep of reversible Tresca-clipped nonlinear-elastic shells (elastic radial stress, hoop shear clipped at $\sigma_Y$, no plastic-strain history) across pulse durations $\tau \in [1\,\mu\text{s}, 2\text{ ms}]$ confirming Theorem~\ref{thm:pulsed}(b) with zero violations across the static-to-inertial crossover $\tau_{\mathrm{inertia}} = 16.29\,\mu\text{s}$.}
+\label{fig:sph_pulsed}
+\end{figure}
+
+\subsection{Primary-Source Audit of Sixteen Real Magnetic Systems}\label{sec:real-magnets}
+
+To benchmark real technology and astrophysics against our theorems without conflating strict mathematical bounds with engineering estimates, we map each of sixteen primary-source systems to one covering theorem and classify every comparison explicitly as:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \emph{\texttt{estimate}:} realistic layered or cold-structural-mass calculation using published bore/outer radii, coil packing factors, cryostat gaps, and 0.2\% offset yield strengths $\sigma_Y(T)$ at the actual operating temperature $T$ ($1.8\text{--}4.5\text{ K}$ for superconducting alloys, $20\text{ K}$ for SPARC REBCO/steel, $77\text{ K}$ for LANL CuNb/Zylon, $300\text{--}350\text{ K}$ for water-cooled Bitter plates). For multi-layer solenoids in Table~\ref{tab:real-pressure}, $P_{\mathrm{cap}}=\sum_i f_i\sigma_{Y,i}\ln(R_{\mathrm{out},i}/R_{\mathrm{in},i})$ (or the Corollary~\ref{cor:tokamak-solenoid}(b) Lambert-$W$ factor for single-envelope Regime~II coils) represents the long-coil equal-height midplane estimate rather than the height-dependent pointwise bound~\eqref{eq:thm1-pointwise}; similarly, Table~\ref{tab:real-energy} uses the asymptotic $f_\perp\to 0$ ($\frac{1}{2}\sigma_Y V_s$) and $E_\parallel\to 0$ ($\sigma_Y V_s$) limits of Theorem~\ref{thm:deviatoric} (whereas finite aspect ratios and 3D coil ends relax the exact bound by $1/|2-3f_\perp|$).
+  \item \emph{\texttt{scale}:} order-of-magnitude physical scaling for extreme regimes (destructive microsecond implosion with nonzero turnaround velocity and $\varepsilon_{\max}=1$, and neutron-star Coulomb-crystal crusts) where spatial stress profiles are inferred rather than machined.
+\end{itemize}
+Devices with external ferromagnetic return yokes (CERN CMS, LHC MB, HL-LHC 11~T) or external axial pre-compression tie-plates (ITER CS) are flagged explicitly: our non-magnetic self-contained theorems apply strictly only to the full load-bearing assembly up to a traction-free outer boundary (subject to Remark~\ref{rem:ferro}); collar-only masses for LHC and HL-LHC dipoles represent the inner-containment stage estimate. Tables~\ref{tab:real-pressure}--\ref{tab:real-params} and Figure~\ref{fig:real} summarize the audit: \emph{zero violations of the layered/asymptotic estimates occur across all fourteen terrestrial systems}, and the audited systems span over twenty-one orders of magnitude in magnetic pressure ($6.37\times 10^6\text{ Pa}$ to $1.59\times 10^{28}\text{ Pa}$ across Table~\ref{tab:real-pressure}, $\log_{10}=21.40$; or from $3.58\times 10^6\text{ Pa}$ for Wendelstein~7-X across all sixteen systems, $\log_{10}=21.65$).
+
+\begin{table}[ht]
+\centering\scriptsize
+\caption{Audited bore-pressure and pulsed/astrophysical comparison for eleven magnetic systems spanning over twenty-one orders of magnitude in $P_B = B_0^2/(2\mu_0)$. All nine terrestrial systems lie below their layered long-coil/inertial ceilings (\texttt{estimate} or \texttt{scale}).}
+\label{tab:real-pressure}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{System} & $B_0$ & $P_B$ & \textbf{Theorem} & \textbf{Class} & \textbf{Ceiling $P_{\mathrm{cap}}$} & $P_B/P_{\mathrm{cap}}$ ($B_0/B_{\mathrm{cap}}$) & \textbf{Ref.} \\
+\midrule
+NHMFL 45~T Hybrid & $45.0\text{ T}$ & $806\text{ MPa}$ & Thm~\ref{thm:solenoid}(a) & \texttt{estimate} & $1912\text{ MPa}$ & $42.1\%$ ($64.9\%$) & \cite{Miller2003} \\
+Hahn 45.5~T REBCO (LBC3) & $45.5\text{ T}$ & $824\text{ MPa}$ & Thm~\ref{thm:solenoid}(a) & \texttt{estimate} & $2094\text{ MPa}$ & $39.3\%$ ($62.7\%$) & \cite{Hahn2019} \\
+NHMFL 41.5~T Resistive & $41.5\text{ T}$ & $685\text{ MPa}$ & Thm~\ref{thm:solenoid}(a) & \texttt{estimate} & $1752\text{ MPa}$ & $39.1\%$ ($62.5\%$) & \cite{TothBole2018} \\
+NHMFL 32~T All-SC & $32.0\text{ T}$ & $407\text{ MPa}$ & Thm~\ref{thm:solenoid}(a) & \texttt{estimate} & $1694\text{ MPa}$ & $24.1\%$ ($49.0\%$) & \cite{Weijers2016} \\
+Iseult 11.7~T MRI & $11.72\text{ T}$ & $54.7\text{ MPa}$ & Thm~\ref{thm:solenoid}(a) & \texttt{estimate} & $261\text{ MPa}$ & $20.9\%$ ($45.8\%$) & \cite{Quettier2020} \\
+CERN CMS Solenoid$^\dagger$ ($\alpha=1.102$) & $4.0\text{ T}$ & $6.37\text{ MPa}$ & Cor~\ref{cor:tokamak-solenoid}(b) & \texttt{estimate} & $26.4\text{ MPa}$ & $24.1\%$ ($49.1\%$) & \cite{Chatrchyan2008} \\
+ITER Central Solenoid$^\ddagger$ ($\alpha=1.519$) & $13.0\text{ T}$ & $67.2\text{ MPa}$ & Cor~\ref{cor:tokamak-solenoid}(b) & \texttt{estimate} & $168.5\text{ MPa}$ & $39.9\%$ ($63.2\%$) & \cite{Libeyre2009} \\
+LANL 100~T Multi-Shot & $100.0\text{ T}$ & $3979\text{ MPa}$ & Thm~\ref{thm:solenoid}(a),\,\ref{thm:pulsed}(b) & \texttt{estimate} & $6594\text{ MPa}$ & $60.3\%$ ($77.7\%$) & \cite{Sims2008,Nguyen2016} \\
+ISSP 1200~T EMFC ($\tau\approx 1\,\mu\text{s}$, $\varepsilon_{\max}=1$) & $1200\text{ T}$ & $573\text{ GPa}$ & Inertial scale (Thm~\ref{thm:pulsed}) & \texttt{scale} & $1634\text{ GPa}$ & $35.1\%$ ($59.2\%$) & \cite{Nakamura2018} \\
+SGR 1806-20 (Giant Flare) & $2.0\times 10^{15}\text{ G}$ & $1.59\times 10^{28}\text{ Pa}$ & Thm~\ref{thm:magnetar}(a,c) & \texttt{scale} & $2.09/1.72\times 10^{15}\text{ G}^*$ & \emph{above poloidal cap} & \cite{HorowitzKadau2009,KaspiBeloborodov2017} \\
+SGR 1900+14 (Giant Flare) & $7.0\times 10^{14}\text{ G}$ & $1.95\times 10^{27}\text{ Pa}$ & Thm~\ref{thm:magnetar}(a,c) & \texttt{scale} & $2.09/1.72\times 10^{15}\text{ G}^*$ & \emph{below both caps} & \cite{HorowitzKadau2009,KaspiBeloborodov2017} \\
+\bottomrule
+\end{tabular}%
+}
+\\[3pt]
+{\scriptsize $^\dagger$External ferromagnetic return yoke present (Remark~\ref{rem:ferro}). $^\ddagger$External axial pre-compression tie-plates present (see Section~\ref{sec:scope}). $^*$Characteristic field ceilings from Theorem~\ref{thm:magnetar}(a) at $\tau_{\max}=10^{28}\text{ Pa}$, $R_c/R_*=0.9$: crust-confined pure-toroidal RMS ceiling $2.09\times 10^{15}\text{ G}$ and purely poloidal ($B_\phi=0$) potential-stratified crust-only exterior dipole ceiling $1.72\times 10^{15}\text{ G}$ (Eq.~\eqref{eq:thm7a-dipole}).}
+\end{table}
+
+\begin{table}[ht]
+\centering\scriptsize
+\caption{Global stored-energy audit of eight large superconducting systems comparing the asymptotic limits of Theorem~\ref{thm:deviatoric} ($\frac{1}{2}\sigma_Y V_s$ as $f_\perp\to 0$; $\sigma_Y V_s$ as $E_\parallel\to 0$, valid under Tresca or von Mises alone) against the classical Parker--Levy 3D Rankine bound $3\sigma_T V_s$ (\texttt{estimate} class using audited cold structural mass $M_s$ and operating-temperature $\sigma_Y(T)$). Actual 3D $f_\perp$ values strictly relax $E_{\mathrm{cap}}$ by $1/|2-3f_\perp|$, lowering the true utilization ratios relative to these asymptotic reference estimates.}
+\label{tab:real-energy}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{System} & $E_{\mathrm{mag}}$ & \textbf{Cold $M_s$ ($V_s$)} & $\sigma_Y(T)$ & \textbf{Thm~\ref{thm:deviatoric} Est.} & $E_{\mathrm{mag}}/E_{\mathrm{cap}}$ & \textbf{vs.\ $3\sigma_T V_s$} & \textbf{Ref.} \\
+\midrule
+CERN CMS Solenoid$^\dagger$ & $2600\text{ MJ}$ & $220\text{ t}$ ($81.5\text{ m}^3$) & $380\text{ MPa}$ (4.5~K) & $15481\text{ MJ}$ & $16.8\%$ & $2.80\%$ ($6\times$) & \cite{Chatrchyan2008} \\
+Iseult 11.7~T MRI & $338\text{ MJ}$ & $105\text{ t}$ ($13.1\text{ m}^3$) & $350\text{ MPa}$ (1.8~K) & $2297\text{ MJ}$ & $14.7\%$ & $2.45\%$ ($6\times$) & \cite{Quettier2020} \\
+ITER Central Solenoid$^\ddagger$ & $6400\text{ MJ}$ & $1000\text{ t}$ ($125.0\text{ m}^3$) & $1000\text{ MPa}$ (4.5~K) & $62500\text{ MJ}$ & $10.2\%$ & $1.71\%$ ($6\times$) & \cite{Libeyre2009} \\
+SPARC TF (18 D-Coils)$^\S$ & $2240\text{ MJ}$ & $180\text{ t}$ ($22.8\text{ m}^3$) & $1100\text{ MPa}$ (20~K) & $25063\text{ MJ}$ & $8.94\%$ & $2.98\%$ ($3\times$) & \cite{Creely2020,Hartwig2024} \\
+ITER TF (18 D-Coils) & $41000\text{ MJ}$ & $5580\text{ t}$ ($706.3\text{ m}^3$) & $1000\text{ MPa}$ (4.5~K) & $706329\text{ MJ}$ & $5.80\%$ & $1.93\%$ ($3\times$) & \cite{Sborchia2008} \\
+Wendelstein 7-X & $620\text{ MJ}$ & $425\text{ t}$ ($53.8\text{ m}^3$) & $700\text{ MPa}$ (4.2~K) & $37658\text{ MJ}$ & $1.65\%$ & $0.55\%$ ($3\times$) & \cite{Risse2016} \\
+HL-LHC 11~T Dipole$^\dagger$ & $5.5\text{ MJ}$ & $4.0\text{ t}$ collars ($0.51\text{ m}^3$; $7.8\text{ t}$ unit) & $900\text{ MPa}$ (1.9~K) & $456\text{ MJ}$ & $1.21\%$ & $0.40\%$ ($3\times$) & \cite{Savary2015,Savary2016} \\
+CERN LHC Main Dipole$^\dagger$ & $6.93\text{ MJ}$ & $6.0\text{ t}$ collars ($0.76\text{ m}^3$; $27.5\text{ t}$ unit) & $800\text{ MPa}$ (1.9~K) & $608\text{ MJ}$ & $1.14\%$ & $0.38\%$ ($3\times$) & \cite{EvansBryant2008} \\
+\bottomrule
+\end{tabular}%
+}
+\\[3pt]
+{\scriptsize $^\dagger$External ferromagnetic return yoke and outer shrinking cylinder present (Remark~\ref{rem:ferro}); collar-only mass represents the inner containment stage (full cold-mass unit weights listed in parentheses). $^\ddagger$External axial pre-compression tie-plates present. $^\S$SPARC TF stored energy ($2240\text{ MJ}$) is computed from our 18-coil 3D Biot--Savart model using the published coil geometry and TFMC mass benchmark of \cite{Creely2020,Hartwig2024} (not quoted directly in \cite{Creely2020}). Structural volumes are computed from $V_s = M_s/\rho_s$ using unrounded masses and densities $\rho_s = 2700\text{ kg/m}^3$ (CERN CMS aluminum alloy), $8000\text{ kg/m}^3$ (Iseult and ITER CS), and $7900\text{ kg/m}^3$ (SPARC TF, ITER TF, W7-X, HL-LHC, and LHC steel structures); the $3\times$/$6\times$ comparisons against Parker--Levy take $\sigma_T = \sigma_Y$.}
+\end{table}
+
+\begin{table}[ht]
+\centering\scriptsize
+\caption{Per-layer geometric, material, and formula parameters reproducing all nine terrestrial \texttt{estimate} and \texttt{scale} ceilings $P_{\mathrm{cap}}$ in Table~\ref{tab:real-pressure} directly from this manuscript.}
+\label{tab:real-params}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllr@{}}
+\toprule
+\textbf{System} & \textbf{Layer Radii $(R_{\mathrm{in},i}, R_{\mathrm{out},i})$} & \textbf{Fill $f_i$ \& $\sigma_{Y,i}(T)$} & \textbf{Evaluated Formula} & \textbf{$P_{\mathrm{cap}}$} \\
+\midrule
+NHMFL 45~T Hybrid & $(16, 300)\text{ mm}$; $(355, 800)\text{ mm}$ & $0.75\times 650\text{ MPa}$ (300~K); $0.70\times 850\text{ MPa}$ (1.8~K) & $\sum_i f_i\sigma_{Y,i}\ln(R_{\mathrm{out},i}/R_{\mathrm{in},i})$ & $1912\text{ MPa}$ \\
+Hahn 45.5~T REBCO & $(7, 17)\text{ mm}$; $(25, 450)\text{ mm}$ & $0.65\times 1000\text{ MPa}$ (4.2~K); $0.75\times 700\text{ MPa}$ (300~K) & $\sum_i f_i\sigma_{Y,i}\ln(R_{\mathrm{out},i}/R_{\mathrm{in},i})$ & $2094\text{ MPa}$ \\
+NHMFL 41.5~T Resistive & $(16, 450)\text{ mm}$ & $0.75\times 700\text{ MPa}$ (300--350~K) & $f\sigma_Y\ln(R_{\mathrm{out}}/R_{\mathrm{in}})$ & $1752\text{ MPa}$ \\
+NHMFL 32~T All-SC & $(17, 350)\text{ mm}$ & $0.70\times 800\text{ MPa}$ (4.2~K) & $f\sigma_Y\ln(R_{\mathrm{out}}/R_{\mathrm{in}})$ & $1694\text{ MPa}$ \\
+Iseult 11.7~T MRI & $(450, 2000)\text{ mm}$ ($\alpha=4.44>\alpha_*$) & $0.50\times 350\text{ MPa}$ (1.8~K) & $f\sigma_Y\ln(R_{\mathrm{out}}/R_{\mathrm{in}})$ & $261\text{ MPa}$ \\
+CERN CMS Solenoid & $(3.15, 3.47)\text{ m}$ ($\alpha=1.102$, $L/R_{\mathrm{out}}=3.60$) & $1.00\times 380\text{ MPa}$ (4.5~K) & $f\sigma_Y\ln r_c(\alpha)$ ($\ln r_c=0.06948$) & $26.4\text{ MPa}$ \\
+ITER Central Solenoid & $(1.35, 2.05)\text{ m}$ ($\alpha=1.519$, $L/R_{\mathrm{out}}=6.59$) & $0.45\times 1000\text{ MPa}$ (4.5~K) & $f\sigma_Y\ln r_c(\alpha)$ ($\ln r_c=0.37437$) & $168.5\text{ MPa}$ \\
+LANL 100~T Multi-Shot & $(7.5, 112)\text{ mm}$; $(120, 450)\text{ mm}$ & $1.00\times 1950\text{ MPa}$; $1.00\times 1000\text{ MPa}$ (77~K) & $\sum_i f_i\sigma_{Y,i}\ln(R_{\mathrm{out},i}/R_{\mathrm{in},i})$ & $6594\text{ MPa}$ \\
+ISSP 1200~T EMFC$^*$ & $120\text{ mm}\times 1.5\text{ mm}$ liner $\to (1.5, 13.58)\text{ mm}$ & $\rho_m=8960\text{ kg/m}^3$, $\sigma_Y=400\text{ MPa}$ (300~K) & $P_{\mathrm{stat}}+\rho_m\varepsilon_{\max}(R_{\mathrm{out}}^2-R_{\mathrm{in}}^2)/\tau^2$ & $1634\text{ GPa}$ \\
+\bottomrule
+\end{tabular}%
+}
+\\[3pt]
+{\scriptsize $^*$ISSP Cu liner cross-sectional area $R_{\mathrm{out}}^2-R_{\mathrm{in}}^2 = 61.5^2 - 60.0^2 = 182.25\text{ mm}^2$ is conserved under incompressible implosion to $R_{\mathrm{in}}=1.5\text{ mm}$ ($R_{\mathrm{out}}=13.58\text{ mm}$), giving static yield ceiling $P_{\mathrm{stat}} = 400\ln(13.58/1.5) = 881\text{ MPa}$. Evaluating the post-turnaround inertial scale at $\tau=1.0\,\mu\text{s}$ and $\varepsilon_{\max}=1.0$ yields $0.881 + 1632.96 = 1633.8\text{ GPa}$ ($1634\text{ GPa}$); note that $\varepsilon_{\max}=1.0$ and nonzero inward turnaround speed $v\sim 5\text{ km/s}$ lie outside the small-strain linearized from-rest regime of Theorem~\ref{thm:pulsed}(b), so this entry is strictly a \texttt{scale} comparison.}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig4_real_magnets_audit.pdf}
+\caption{Left: Magnetic pressure $P_B = B_0^2/(2\mu_0)$ versus layered estimate / scaling line ($P_B = P_{\mathrm{cap}}$) across over twenty-one orders of magnitude from CERN CMS ($6.37\text{ MPa}$) to LANL 100~T ($3.98\text{ GPa}$), ISSP 1200~T electromagnetic flux compression ($573\text{ GPa}$), and magnetar crusts ($\sim 10^{28}\text{ Pa}$), with a zoomed Magnetar Crust inset comparing SGR~1806-20 and SGR~1900+14 against both Theorem~\ref{thm:magnetar}(a) ceilings ($1.72\times 10^{15}\text{ G}$ purely poloidal dipole vs.\ $2.09\times 10^{15}\text{ G}$ crust-confined pure toroidal). Right: Utilization ladder ($B_0/B_{\mathrm{cap}}$ and $P_B/P_{\mathrm{cap}}$) for eight terrestrial high-field solenoids and pulsed magnets, highlighting Corollary~\ref{cor:tokamak-solenoid}(b)'s Lambert-$W$ tightening on CERN CMS ($28.2\%$ tighter than 1D log) and ITER CS ($10.4\%$ tighter).}
+\label{fig:real}
+\end{figure}
+
+Three physical conclusions stand out from this audit:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \emph{Record terrestrial magnets already approach the mechanical ceiling.} The LANL 100~T multi-shot pulsed magnet reaches $60.3\%$ of its layered Theorem~\ref{thm:solenoid}(a) midplane pressure estimate ($77.7\%$ of $B_{\mathrm{cap}}$), while steady laboratory records (NHMFL 45~T Hybrid, Hahn 45.5~T REBCO with its audited $14\text{ mm}$ ID / $34\text{ mm}$ OD insert, and NHMFL 41.5~T all-resistive) reach $39\%\text{--}42\%$ in pressure ($62.5\%\text{--}64.9\%$ in field) despite cooling channels, cryostat clearances, and quench margins.
+  \item \emph{Real fusion and detector magnets sit inside the new $\alpha < \alpha_*$ phase transition.} Both CERN CMS ($\alpha = 1.102 < \alpha_*$, $L/R_{\mathrm{out}} \approx 3.6$) and the ITER Central Solenoid ($\alpha = 1.519 < \alpha_*$, $L/R_{\mathrm{out}} \approx 6.6$) lie strictly inside Regime~II of Corollary~\ref{cor:tokamak-solenoid}(b). Because both magnets have finite aspect ratios, Corollary~\ref{cor:tokamak-solenoid}(b)'s long-solenoid ($L/R_{\mathrm{out}}\to\infty$) Lambert-$W$ cut serves as an asymptotic midplane idealization, reducing the one-dimensional logarithmic estimate by $28.2\%$ and $10.4\%$ and raising ITER CS to $39.9\%$ of its pressure estimate ($63.2\%$ in field; note external axial pre-compression tie-plates share part of its axial load).
+  \item \emph{Extreme regimes confirm inertial, toroidal-cancellation, interior-poloidal, and gravitational escape channels.} At $1200\text{ T}$, the ISSP copper liner exceeds its static yield ceiling ($881\text{ MPa}$) by more than two orders of magnitude ($650\times$) and sits inside the post-turnaround microsecond inertial scaling ($35.1\%$ ratio at $\Delta t \approx 1\,\mu\text{s}$, $\varepsilon_{\max}=1$, noting that EMFC implosion begins with nonzero inward velocity $v\sim 5\text{ km/s}$ and large strain $\varepsilon_{\max}=1$ outside the small-strain from-rest regime of Theorem~\ref{thm:pulsed}(b)). At $2.0\times 10^{15}\text{ G}$, magnetar SGR~1806-20 sits near the crust-confined pure-toroidal breaking scale ($2.09\times 10^{15}\text{ G}$) and strictly \emph{above} the purely poloidal ($B_\phi=0$) potential-stratified crust-only exterior dipole scale ($1.72\times 10^{15}\text{ G}$, Eq.~\eqref{eq:thm7a-dipole}, which assumes $\rho_m=\bar\rho(\Phi)$ with spherical equipotential surface and $2E_z^{\mathrm{int}} \ge E_\rho^{\mathrm{int}}$). Matching its 2004 giant flare, Theorem~\ref{thm:magnetar}(a,c) shows that sustaining such a surface dipole at $\tau_{\max}=10^{28}\text{ Pa}$ requires at least one of three escape channels: an internal toroidal field $B_\phi\neq 0$ offsetting the poloidal deviatoric moment, a radially dominated interior poloidal field with $E_\rho^{\mathrm{int}} > 2E_z^{\mathrm{int}}$ (compatible with $\nabla\cdot\bB=0$), or gravitational quadrupole support from core or crust density distortion (Theorem~\ref{thm:magnetar}(c)).
+\end{enumerate}
+
+
+\section{Scope, Limitations, and Open Questions}\label{sec:scope}
+
+\subsection{Scope and Physical Limitations}
+The seven theorems proved in Section~\ref{sec:theorems} are exact consequences of weak Cauchy--Maxwell momentum balance, so any apparent violation in an experiment or calculation must violate one of their explicit hypotheses:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \emph{Non-magnetic structural media ($\bM=\mathbf{0}$).} Every high-field structural alloy and superconductor above $2.5\text{ T}$ is non-magnetic. When ferromagnetic pole pieces or iron yokes with saturation magnetization $|\bM|\le M_{\mathrm{sat}}$ ($\mu_0 M_{\mathrm{sat}}\le 2.45\text{ T}$ for room-temperature FeCo Permendur; up to $3.7\text{--}3.9\text{ T}$ for cryogenic Ho/Dy) are present, the bound shifts by at most the explicit $O(M_{\mathrm{sat}} B)$ magnetostrictive/Kelvin pressure correction estimated in Remark~\ref{rem:ferro}.
+  \item \emph{Self-contained mechanical support.} We assume $\bsigma=\mathbf{0}$ outside $\Omega_s$, meaning no external walls, tie-rods, or ground anchors transmit traction across $\partial\Omega_s$. If external anchors, pre-compression tie-plates (as in the ITER Central Solenoid), or load-bearing outer iron yokes and shrinking cylinders (as in CERN LHC and HL-LHC dipoles) are present, $\Omega_s$ must be enlarged to include the entire load-bearing structure up to a traction-free outer boundary.
+  \item \emph{Axial integral versus pointwise peak field in Theorem~\ref{thm:solenoid}.} Theorem~\ref{thm:solenoid}(a) bounds the infinite-$z$ axial integral $\int_{-\infty}^{\infty}\langle p+B_z^2/(2\mu_0)\rangle_{\rho<R_{\mathrm{in}}}\,dz$ by the structural height $L$. A short active coil bonded to much taller passive flanges of height $L\gg\ell$ can exceed $\sigma_Y^{\mathrm{Tresca}}\ln(R_{\mathrm{out}}/R_{\mathrm{in}})$ locally at $z=0$ by shedding radial burst load axially via shear $\sigma_{\rho z}$; Theorem~\ref{thm:solenoid}(b) rigorously caps this local concentration via the factor $L/(C_{\mathrm{cyl}}R_{\mathrm{in}})$, while Theorem~\ref{thm:spherical}(a) yields a height-independent Rankine bound whenever the entire structural support $\Omega_s$ is confined inside a fixed ball of radius $R_{\mathrm{out}}$ (for tall cylindrical structures of fixed outer radius, $V_s$ grows linearly with $L$ and Theorem~\ref{thm:spherical}(a)'s ceiling grows as $L^{2/3}$).
+  \item \emph{Poloidal versus azimuthal field.} By Theorem~\ref{thm:conformal}, the requirement $B_\phi=0$ outside the bore in Theorem~\ref{thm:solenoid} is structurally necessary for any divergence-free axisymmetric virtual field with $v_\phi=0, v_\rho>0$. Arbitrary three-dimensional windings with $B_\phi\neq 0$ (such as force-free helical coils) are instead governed by Theorem~\ref{thm:spherical}(a) (given a support-free, current-free spherical bore $B_R$ and a Rankine tensile bound $\sigma_T$) and Theorem~\ref{thm:deviatoric} (under Tresca or von Mises yield alone, noting that Theorem~\ref{thm:deviatoric} vanishes identically whenever $E_\perp = 2E_\parallel$).
+  \item \emph{Self-gravity in magnetars.} In Theorem~\ref{thm:magnetar}, density stratification on the gravitational potential $\rho_m=\bar\rho(\Phi)$ with a spherical equipotential surface $\partial B_{R_*}$ is required for the global deviatoric energy ceiling (Theorem~\ref{thm:magnetar}(a)), whereas the shell-by-shell axisymmetric twist-torque ceiling (Theorem~\ref{thm:magnetar}(b)) requires only axisymmetric $\Phi(r,\theta)$ and steady axisymmetric rotation without any stratification assumption. For general magnetically distorted or non-axisymmetric neutron stars (including ordinary $p=p(\rho_m)$ barotropic fluid stars), the exact gravitational quadrupole stress integral in Theorem~\ref{thm:magnetar}(c) measures how much of the magnetic stress is supported by core or crust gravitational distortion rather than crustal shear.
+  \item \emph{Additional engineering limits.} Real magnets also face quench protection, thermal/Ohmic power dissipation, conductor critical-current density $J_c(B,T)$, insulation delamination, fatigue, and buckling. Because our theorems enforce mechanical equilibrium and yield alone, real systems lie below our ceilings; proximity to $39\%\text{--}60\%$ in layered pressure estimates ($62\%\text{--}78\%$ in magnetic field) for record terrestrial magnets shows that mechanical strength itself is already a primary bottleneck.
+\end{enumerate}
+
+\subsection{Open Questions}
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+  \item \textbf{Open Question 1 (Height-independent 3D Tresca ceiling for arbitrary $L/R_{\mathrm{in}}$).} Does there exist a finite constant $K(\alpha)$ independent of the structural height $L$ such that every self-contained three-dimensional magnet supported inside $\{R_{\mathrm{in}}\le\rho\le\alpha R_{\mathrm{in}}\}$ with a current-free clear bore $\mathcal{C}_{R_{\mathrm{in}}}$ and obeying Tresca yield $\sigma_{\max}-\sigma_{\min}\le\sigma_Y$ satisfies $B_z(\mathbf{0})^2/(2\mu_0)\le K(\alpha)\sigma_Y$, even when arbitrarily tall passive shear flanges ($L\to\infty$) are permitted---first for poloidal magnets ($B_\phi=0$ on $\{\rho>R_{\mathrm{in}}\}$), and second for arbitrary three-dimensional fields ($B_\phi\neq 0$)?
+  \item \textbf{Open Question 2 (Exact optimal axisymmetric weighted-virial envelope).} Given a finite coil cross-section $\Omega_s\subset\{\rho\ge R_{\mathrm{in}}\}$, what is the infimum of the resulting upper bound on $B_z(\mathbf{0})^2/(2\mu_0)$ (equivalently, the supremum of the lower bound on $\sigma_Y$) over the entire convex cone of conformal-distortion virtual fields with $v_\rho\ge 0$, $|2\partial_{\bar\zeta}w|\le v_\rho/\rho$, and $\nabla\cdot\bv=0$ on $\Omega_s$ characterized by Theorem~\ref{thm:conformal}, and does it coincide with the exact three-dimensional elastoplastic limit-analysis collapse field?
+  \item \textbf{Open Question 3 (General-relativistic magnetar crustal virial bound).} Extending Theorem~\ref{thm:magnetar} to full Einstein--Maxwell hydrostatic equilibrium in strong gravity (generalizing the Gourgoulhon--Bonazzola relativistic virial identity \cite{GourgoulhonBonazzola1994} to solid crusts) would quantify the exact general-relativistic redshift and compactness correction to the SGR~1806-20 breaking ceiling.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{TothBole2018}
+J.~Toth and S.~T.~Bole,
+``Design, construction, and first testing of a 41.5 T all-resistive magnet at the NHMFL in Tallahassee,''
+\emph{IEEE Trans. Appl. Supercond.} \textbf{28}, 4300104 (2018).
+\href{https://doi.org/10.1109/TASC.2017.2775578}{doi:10.1109/TASC.2017.2775578}
+\bibitem{Miller2003}
+J.~R.~Miller,
+``The NHMFL 45-T hybrid magnet system: past, present, and future,''
+\emph{IEEE Trans. Appl. Supercond.} \textbf{13}, 1385--1390 (2003).
+\href{https://doi.org/10.1109/TASC.2003.812673}{doi:10.1109/TASC.2003.812673}
+\bibitem{Hahn2019}
+S.~Hahn, K.~Kim, K.~Kim, X.~Hu, T.~Painter, I.~Dixon, S.~Kim, K.~R.~Bhattarai, S.~Noguchi, J.~Jaroszynski, and D.~C.~Larbalestier,
+``45.5-tesla direct-current magnetic field generated with a high-temperature superconducting magnet,''
+\emph{Nature} \textbf{570}, 496--499 (2019).
+\href{https://doi.org/10.1038/s41586-019-1293-1}{doi:10.1038/s41586-019-1293-1}
+\bibitem{Sims2008}
+J.~R.~Sims \emph{et al.},
+``The National High Magnetic Field Laboratory 100 T multi-shot magnet,''
+\emph{IEEE Trans. Appl. Supercond.} \textbf{18}, 587--591 (2008).
+\href{https://doi.org/10.1109/TASC.2008.922541}{doi:10.1109/TASC.2008.922541}
+\bibitem{Nguyen2016}
+D.~N.~Nguyen, J.~Michel, and C.~H.~Mielke,
+``Status and recent developments in pulsed magnets at NHMFL-PFF,''
+\emph{IEEE Trans. Appl. Supercond.} \textbf{26}, 4300905 (2016).
+\href{https://doi.org/10.1109/TASC.2016.2515982}{doi:10.1109/TASC.2016.2515982}
+\bibitem{Nakamura2018}
+D.~Nakamura, A.~Ikeda, H.~Sawabe, Y.~H.~Matsuda, and S.~Takeyama,
+``Record indoor magnetic field of 1200 T generated by electromagnetic flux-compression,''
+\emph{Rev. Sci. Instrum.} \textbf{89}, 095106 (2018).
+\href{https://doi.org/10.1063/1.5044557}{doi:10.1063/1.5044557}
+\bibitem{Creely2020}
+A.~J.~Creely \emph{et al.},
+``Overview of the SPARC tokamak,''
+\emph{J. Plasma Phys.} \textbf{86}, 865860502 (2020).
+\href{https://doi.org/10.1017/S0022377820001257}{doi:10.1017/S0022377820001257}
+\bibitem{Hartwig2024}
+Z.~S.~Hartwig \emph{et al.},
+``The SPARC toroidal field model coil program,''
+\emph{IEEE Trans. Appl. Supercond.} \textbf{34}, 0600316 (2024).
+\href{https://doi.org/10.1109/TASC.2023.3332613}{doi:10.1109/TASC.2023.3332613}
+\bibitem{HorowitzKadau2009}
+C.~J.~Horowitz and K.~Kadau,
+``Breaking strain of neutron star crust and gravitational waves,''
+\emph{Phys. Rev. Lett.} \textbf{102}, 191102 (2009).
+\href{https://doi.org/10.1103/PhysRevLett.102.191102}{doi:10.1103/PhysRevLett.102.191102}
+\bibitem{KaspiBeloborodov2017}
+V.~M.~Kaspi and A.~M.~Beloborodov,
+``Magnetars,''
+\emph{Annu. Rev. Astron. Astrophys.} \textbf{55}, 261--301 (2017).
+\href{https://doi.org/10.1146/annurev-astro-081915-023329}{doi:10.1146/annurev-astro-081915-023329}
+\bibitem{ChandrasekharFermi1953}
+S.~Chandrasekhar and E.~Fermi,
+``Problems of gravitational stability in the presence of a magnetic field,''
+\emph{Astrophys. J.} \textbf{118}, 116--141 (1953).
+\href{https://doi.org/10.1086/145732}{doi:10.1086/145732}
+\bibitem{Parker1954}
+E.~N.~Parker,
+``Tensor virial equations,''
+\emph{Phys. Rev.} \textbf{96}, 1686--1689 (1954).
+\href{https://doi.org/10.1103/PhysRev.96.1686}{doi:10.1103/PhysRev.96.1686}
+\bibitem{Levy1962}
+R.~H.~Levy,
+``Author's reply to comment on magnetic radiation shielding,''
+\emph{ARS J.} \textbf{32}, 786--787 (1962).
+\href{https://doi.org/10.2514/8.6151}{doi:10.2514/8.6151}
+\bibitem{Slepian1951}
+J.~Slepian,
+``Lines of force in electric and magnetic fields,''
+\emph{Am. J. Phys.} \textbf{19}, 87--90 (1951).
+\href{https://doi.org/10.1119/1.1932718}{doi:10.1119/1.1932718}
+\bibitem{EyssaBoom1981}
+Y.~M.~Eyssa and R.~W.~Boom,
+``Considerations of a large force balanced magnetic energy storage system,''
+\emph{IEEE Trans. Magn.} \textbf{17}, 460--462 (1981).
+\href{https://doi.org/10.1109/TMAG.1981.1061108}{doi:10.1109/TMAG.1981.1061108}
+\bibitem{Moon1982}
+F.~C.~Moon,
+``The virial theorem and scaling laws for superconducting magnet systems,''
+\emph{J. Appl. Phys.} \textbf{53}, 9112--9121 (1982).
+\href{https://doi.org/10.1063/1.330423}{doi:10.1063/1.330423}
+\bibitem{Moon1984}
+F.~C.~Moon,
+\emph{Magneto-Solid Mechanics} (Wiley, New York, 1984).
+\bibitem{Bitter1936}
+F.~Bitter,
+``The design of powerful electromagnets. Part II. The magnetizing coil,''
+\emph{Rev. Sci. Instrum.} \textbf{7}, 482--488 (1936).
+\href{https://doi.org/10.1063/1.1752068}{doi:10.1063/1.1752068}
+\bibitem{Hill1950}
+R.~Hill,
+\emph{The Mathematical Theory of Plasticity} (Oxford University Press, Oxford, 1950).
+\bibitem{DewHughes1993}
+D.~Dew-Hughes,
+``High strength conductor for pulsed magnets,''
+\emph{Mater. Sci. Eng. A} \textbf{168}, 35--40 (1993).
+\href{https://doi.org/10.1016/0921-5093(93)90266-H}{doi:10.1016/0921-5093(93)90266-H}
+\bibitem{Herlach1999}
+F.~Herlach,
+``Pulsed magnets,''
+\emph{Rep. Prog. Phys.} \textbf{62}, 859--920 (1999).
+\href{https://doi.org/10.1088/0034-4885/62/6/201}{doi:10.1088/0034-4885/62/6/201}
+\bibitem{Iwasa2009}
+Y.~Iwasa,
+\emph{Case Studies in Superconducting Magnets: Design and Operational Issues}, 2nd ed. (Springer, New York, 2009).
+\bibitem{FileMillsSheffield1971}
+J.~File, R.~G.~Mills, and G.~V.~Sheffield,
+``Large superconducting magnet designs for fusion reactors,''
+\emph{IEEE Trans. Nucl. Sci.} \textbf{18}, 277--282 (1971).
+\href{https://doi.org/10.1109/TNS.1971.4326354}{doi:10.1109/TNS.1971.4326354}
+\bibitem{Freidberg2015}
+J.~P.~Freidberg, F.~J.~Mangiarotti, and J.~Minervini,
+``Designing a tokamak fusion reactor---How does plasma physics fit in?,''
+\emph{Phys. Plasmas} \textbf{22}, 070901 (2015).
+\href{https://doi.org/10.1063/1.4923266}{doi:10.1063/1.4923266}
+\bibitem{EvansGariepy2015}
+L.~C.~Evans and R.~F.~Gariepy,
+\emph{Measure Theory and Fine Properties of Functions}, rev. ed. (CRC Press, Boca Raton, 2015).
+\bibitem{Watson1944}
+G.~N.~Watson,
+\emph{A Treatise on the Theory of Bessel Functions}, 2nd ed. (Cambridge University Press, Cambridge, 1944).
+\bibitem{LiebLoss2001}
+E.~H.~Lieb and M.~Loss,
+\emph{Analysis}, 2nd ed. (American Mathematical Society, Providence, 2001).
+\bibitem{Weijers2016}
+H.~W.~Weijers \emph{et al.},
+``Progress in the development and construction of a 32-T superconducting magnet,''
+\emph{IEEE Trans. Appl. Supercond.} \textbf{26}, 4300807 (2016).
+\href{https://doi.org/10.1109/TASC.2016.2517022}{doi:10.1109/TASC.2016.2517022}
+\bibitem{Quettier2020}
+L.~Quettier \emph{et al.},
+``Commissioning completion of the Iseult whole body 11.7 T MRI system,''
+\emph{IEEE Trans. Appl. Supercond.} \textbf{30}, 4401005 (2020).
+\href{https://doi.org/10.1109/TASC.2020.2983702}{doi:10.1109/TASC.2020.2983702}
+\bibitem{Chatrchyan2008}
+S.~Chatrchyan \emph{et al.} (CMS Collaboration),
+``The CMS experiment at the CERN LHC,''
+\emph{J. Instrum.} \textbf{3}, S08004 (2008).
+\href{https://doi.org/10.1088/1748-0221/3/08/S08004}{doi:10.1088/1748-0221/3/08/S08004}
+\bibitem{Libeyre2009}
+P.~Libeyre \emph{et al.},
+``Detailed design of the ITER central solenoid,''
+\emph{Fusion Eng. Des.} \textbf{84}, 1188--1191 (2009).
+\href{https://doi.org/10.1016/j.fusengdes.2009.01.090}{doi:10.1016/j.fusengdes.2009.01.090}
+\bibitem{Sborchia2008}
+C.~Sborchia \emph{et al.},
+``Design and specifications of the ITER TF coils,''
+\emph{IEEE Trans. Appl. Supercond.} \textbf{18}, 463--466 (2008).
+\href{https://doi.org/10.1109/TASC.2008.921339}{doi:10.1109/TASC.2008.921339}
+\bibitem{Risse2016}
+K.~Risse \emph{et al.},
+``Wendelstein 7-X superconducting magnet system: first experience in operation,''
+\emph{IEEE Trans. Appl. Supercond.} \textbf{26}, 4202004 (2016).
+\href{https://doi.org/10.1109/TASC.2016.2527245}{doi:10.1109/TASC.2016.2527245}
+\bibitem{Savary2015}
+F.~Savary \emph{et al.},
+``Design and fabrication of the 11 T $\mathrm{Nb}_3\mathrm{Sn}$ dipole for HL-LHC,''
+\emph{IEEE Trans. Appl. Supercond.} \textbf{25}, 4002505 (2015).
+\href{https://doi.org/10.1109/TASC.2014.2375914}{doi:10.1109/TASC.2014.2375914}
+\bibitem{Savary2016}
+F.~Savary \emph{et al.},
+``The 11 T Dipole for HL-LHC: Status and Plan,''
+\emph{IEEE Trans. Appl. Supercond.} \textbf{26}(4), 1--5 (2016).
+\href{https://doi.org/10.1109/TASC.2016.2547881}{doi:10.1109/TASC.2016.2547881}
+\bibitem{EvansBryant2008}
+L.~Evans and P.~Bryant,
+``LHC machine,''
+\emph{J. Instrum.} \textbf{3}, S08001 (2008).
+\href{https://doi.org/10.1088/1748-0221/3/08/S08001}{doi:10.1088/1748-0221/3/08/S08001}
+\bibitem{GourgoulhonBonazzola1994}
+E.~Gourgoulhon and S.~Bonazzola,
+``A formulation of the virial theorem in general relativity,''
+\emph{Class. Quantum Grav.} \textbf{11}, 443--452 (1994).
+\href{https://doi.org/10.1088/0264-9381/11/2/015}{doi:10.1088/0264-9381/11/2/015}
+
+\end{thebibliography}
+
+\end{document}
