@@ -1,0 +1,17 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "MagnetStrength.thm_1a_cylindrical_law",
+    "MagnetStrength.thm_2_unified_master_law",
+    "MagnetStrength.cor_1a_toroidal_ceiling",
+    "MagnetStrength.cor_1b_solenoid_phase_transition",
+    "MagnetStrength.thm_4a_spherical_cubic_mass_law"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
